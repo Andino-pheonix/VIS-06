@@ -1,0 +1,115 @@
+{
+  "id": "VIS-06",
+  "dimensions": [
+    512,
+    384
+  ],
+  "fps": 60,
+  "batch_size": 96,
+  "epochs": 16,
+  "train_seeds": [
+    0,
+    1,
+    2
+  ],
+  "variants": [
+    "full",
+    "zero"
+  ],
+  "adamw": {
+    "lr": 0.0018,
+    "weight_decay": 0.0005
+  },
+  "delays": [
+    0,
+    3,
+    6,
+    10,
+    -1
+  ],
+  "readouts": {
+    "early": 7,
+    "late": 24
+  },
+  "landing": 5,
+  "cue_available": -2,
+  "inputs": [
+    -1,
+    5
+  ],
+  "protocol": "VIS-05 E2; spherical target for factorial, sphere/cube/diamond and static micro-jumps for interference",
+  "noise_sigma_deg": [
+    0,
+    0.5,
+    1,
+    2
+  ],
+  "target_movement_m": [
+    0.14,
+    0.24,
+    0.36
+  ],
+  "noise": "independent Gaussian command and eye samples shared by same-room pair; missing freezes pre-sweep reading with availability 0",
+  "rooms": {
+    "train": {
+      "seed": 160600101,
+      "rooms": 48,
+      "trials": 1152
+    },
+    "dev": {
+      "seed": 160600211,
+      "rooms": 16,
+      "trials": 384
+    },
+    "holdout_factorial": {
+      "seed": 160600307,
+      "rooms": 32,
+      "trials": 768
+    },
+    "holdout_interference": {
+      "seed": 160600409,
+      "rooms": 24,
+      "trials": 384
+    }
+  },
+  "validity": {
+    "roc_auc_min": 0.8,
+    "room_indices": [
+      8,
+      15
+    ],
+    "stage": "late",
+    "delay": 0,
+    "sigma": 0,
+    "each_network_and_seed": true
+  },
+  "threshold": {
+    "room_indices": [
+      0,
+      7
+    ],
+    "fit_network": "full",
+    "pool_all_seeds_and_delays": true,
+    "separate_by_readout": true,
+    "objective": "maximize balanced accuracy; smallest candidate wins ties",
+    "apply_both_networks": true
+  },
+  "primary": {
+    "stage": "early",
+    "split": "holdout_factorial",
+    "contrast": "(full-zero at -1) minus (full-zero at 0)",
+    "metric": "loglinear dprime; equal-weight average across seeds",
+    "reference_vis05": 1.2021,
+    "pass": "point > 0, percentile 95% CI lower > 0 and all seed point contrasts > 0",
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 50551,
+      "cluster": "room",
+      "paired": true
+    },
+    "opposite": "stop and request decision after writing results"
+  },
+  "secondary": "correctness and dprime by delay/readout, interaction at 10 frames or terminal, blue-only error and accuracy by delay/readout, by shape, counts and correct rates per seed and averaged",
+  "exploratory": "factor grid, target shape, distractor and micro-jump; no new tests",
+  "freeze_notes": "Only S1 camera rays and area scaling; same native CNN strides/channels; fixed polytope color broadcasting; no architecture tuning. Evaluate each holdout once after freeze."
+}

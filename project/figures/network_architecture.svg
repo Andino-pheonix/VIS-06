@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 730" width="1280" height="730">
+  <defs>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 24px; font-weight: 700; fill: #142c3a; }
+      .subtitle { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 13.5px; fill: #435967; }
+      .col-hdr { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 14px; font-weight: 700; fill: #142c3a; }
+      .b-title { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 13px; font-weight: 700; }
+      .b-txt { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11.2px; fill: #354b58; }
+      .b-mono { font-family: 'Consolas', 'Microsoft YaHei', monospace; font-size: 11px; fill: #1d3544; font-weight: 600; }
+      .footnote { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11.4px; fill: #3b505d; }
+    </style>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2d5d9b"/>
+    </marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#087f79"/>
+    </marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#b87a14"/>
+    </marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6a4c93"/>
+    </marker>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#142c3a"/>
+    </marker>
+    <marker id="a-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#c24b29"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="730" fill="#f7f5ef"/>
+
+  <!-- Header -->
+  <text x="32" y="42" class="title">跨扫视运动判别网络架构与双模型对照（CD+ vs CD−）</text>
+  <text x="32" y="67" class="subtitle">两套模型共享完全相同的网络骨架与训练配置，唯一区别是伴随放电通道是否全程置零；两者独立训练，在同一开发冻结阈值下比较</text>
+  <line x1="32" y1="84" x2="1248" y2="84" stroke="#d4dbd7" stroke-width="1.4"/>
+
+  <!-- Column Headers -->
+  <text x="132" y="110" text-anchor="middle" class="col-hdr">1. 原始输入</text>
+  <text x="406" y="110" text-anchor="middle" class="col-hdr">2. 几何重投影与三路差分</text>
+  <text x="760" y="110" text-anchor="middle" class="col-hdr">3. 并行视觉编码与线索提取</text>
+  <text x="1116" y="110" text-anchor="middle" class="col-hdr">4. 特征融合与读出</text>
+
+  <!-- ================= COL 1: Inputs ================= -->
+  <rect x="32" y="128" width="200" height="128" rx="11" fill="#dce8f6" stroke="#2d5d9b" stroke-width="1.8"/>
+  <text x="132" y="153" text-anchor="middle" class="b-title" fill="#21497c">两帧视觉原图</text>
+  <text x="132" y="176" text-anchor="middle" class="b-txt">扫前帧 I_pre（t = −1）</text>
+  <text x="132" y="195" text-anchor="middle" class="b-txt">落稳帧 I_post（t = 5）</text>
+  <text x="132" y="216" text-anchor="middle" class="b-mono">各 [B, 3, 384, 512]</text>
+  <text x="132" y="236" text-anchor="middle" class="b-txt">uint8 归一化 ÷ 255</text>
+
+  <rect x="32" y="282" width="200" height="128" rx="11" fill="#fbf0d9" stroke="#b87a14" stroke-width="1.8"/>
+  <text x="132" y="307" text-anchor="middle" class="b-title" fill="#9c650c">本体眼位读数</text>
+  <text x="132" y="330" text-anchor="middle" class="b-mono">扫前 old [B, 2]</text>
+  <text x="132" y="349" text-anchor="middle" class="b-mono">当前 eye(t) [B, 2]</text>
+  <text x="132" y="370" text-anchor="middle" class="b-txt">受 5 档延迟（0/3/6/10/缺失）</text>
+  <text x="132" y="388" text-anchor="middle" class="b-txt">与独立高斯噪声影响</text>
+
+  <rect x="32" y="436" width="200" height="148" rx="11" fill="#d6efed" stroke="#087f79" stroke-width="2.0"/>
+  <text x="132" y="461" text-anchor="middle" class="b-title" fill="#066661">伴随放电指令 CD 与标记</text>
+  <text x="132" y="484" text-anchor="middle" class="b-mono" fill="#066661">CD+：带噪转角 [B, 2]</text>
+  <text x="132" y="504" text-anchor="middle" class="b-mono" fill="#c24b29">CD−：全程置零 [0, 0]</text>
+  <line x1="48" y1="518" x2="216" y2="518" stroke="#087f79" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+  <text x="132" y="538" text-anchor="middle" class="b-txt">反馈配置标志 [B, 1]（缺失=0）</text>
+  <text x="132" y="558" text-anchor="middle" class="b-txt">归一化读出时刻 [B, 1]</text>
+  <text x="132" y="574" text-anchor="middle" class="b-txt">（早期 t=7 为 0，晚期 t=24 为 1）</text>
+
+  <!-- ================= COL 2: Geometric Reprojection ================= -->
+  <rect x="276" y="128" width="260" height="416" rx="13" fill="#fbfaf6" stroke="#a6b6c0" stroke-width="1.4" stroke-dasharray="6 4"/>
+
+  <rect x="294" y="146" width="224" height="96" rx="10" fill="#ffffff" stroke="#435967" stroke-width="1.6"/>
+  <text x="406" y="170" text-anchor="middle" class="b-title" fill="#142c3a">通路 A · 原始帧差</text>
+  <text x="406" y="192" text-anchor="middle" class="b-mono">I_post − I_pre</text>
+  <text x="406" y="211" text-anchor="middle" class="b-mono">[B, 3, 384, 512]</text>
+  <text x="406" y="229" text-anchor="middle" class="b-txt">未经视角补偿，作基准参照</text>
+
+  <rect x="294" y="266" width="224" height="122" rx="10" fill="#fbf0d9" stroke="#b87a14" stroke-width="1.7"/>
+  <text x="406" y="290" text-anchor="middle" class="b-title" fill="#9c650c">通路 B · 眼位重投影残差</text>
+  <text x="406" y="311" text-anchor="middle" class="b-mono">warp(I_pre, old → eye)</text>
+  <text x="406" y="330" text-anchor="middle" class="b-mono">(I_post − eye_warp) · m_eye</text>
+  <text x="406" y="350" text-anchor="middle" class="b-txt">有效视野掩码屏蔽新露出背景</text>
+  <text x="406" y="368" text-anchor="middle" class="b-txt">反馈延迟/缺失时无法对齐</text>
+
+  <rect x="294" y="410" width="224" height="120" rx="10" fill="#d6efed" stroke="#087f79" stroke-width="2.0"/>
+  <text x="406" y="434" text-anchor="middle" class="b-title" fill="#066661">通路 C · 指令重投影残差</text>
+  <text x="406" y="455" text-anchor="middle" class="b-mono">warp(I_pre, old → old+cmd)</text>
+  <text x="406" y="474" text-anchor="middle" class="b-mono">(I_post − cmd_warp) · m_cmd</text>
+  <text x="406" y="494" text-anchor="middle" class="b-txt">CD+ 提前抵消自身扫视平移</text>
+  <text x="406" y="512" text-anchor="middle" class="b-txt" fill="#c24b29">CD− 退化为近似恒等差分</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="232" y1="186" x2="288" y2="186" stroke="#2d5d9b" stroke-width="2.0" marker-end="url(#a-blue)"/>
+  <path d="M 232 212 C 258 212, 258 310, 288 310" fill="none" stroke="#2d5d9b" stroke-width="1.6" marker-end="url(#a-blue)"/>
+  <path d="M 232 232 C 250 232, 250 450, 288 450" fill="none" stroke="#2d5d9b" stroke-width="1.6" marker-end="url(#a-blue)"/>
+  <line x1="232" y1="336" x2="288" y2="336" stroke="#b87a14" stroke-width="2.1" marker-end="url(#a-amber)"/>
+  <line x1="232" y1="482" x2="288" y2="482" stroke="#087f79" stroke-width="2.3" marker-end="url(#a-teal)"/>
+
+  <!-- ================= COL 3: 3 Parallel Branches ================= -->
+  <!-- Branch 1: CNN -->
+  <rect x="596" y="128" width="328" height="176" rx="11" fill="#dce8f6" stroke="#2d5d9b" stroke-width="1.9"/>
+  <text x="614" y="152" class="b-title" fill="#21497c">分支 1 · 三层卷积主干（CNN）</text>
+  <text x="614" y="175" class="b-mono">两帧 RGB + 三路残差 → [B, 15, 384, 512]</text>
+  <text x="614" y="198" class="b-mono">Conv1: 15→16 (5×5, s=2, p=2) + SiLU → 192×256</text>
+  <text x="614" y="218" class="b-mono">Conv2: 16→24 (3×3, s=2, p=1) + SiLU →  96×128</text>
+  <text x="614" y="238" class="b-mono">Conv3: 24→32 (3×3, s=2, p=1) + SiLU →  48×64</text>
+  <rect x="614" y="254" width="292" height="34" rx="7" fill="#ffffff" stroke="#2d5d9b" stroke-width="1.2"/>
+  <text x="760" y="275" text-anchor="middle" class="b-mono" fill="#21497c">空间全局 Mean + Max 池化拼接 → [B, 64]</text>
+
+  <!-- Branch 2: Central Residual Energy -->
+  <rect x="596" y="324" width="328" height="148" rx="11" fill="#ece6f6" stroke="#6a4c93" stroke-width="1.8"/>
+  <text x="614" y="348" class="b-title" fill="#513575">分支 2 · 中央视野残差能量统计</text>
+  <text x="614" y="370" class="b-txt">三路残差每侧裁去 1/8（上下 48px、左右 64px）</text>
+  <text x="614" y="390" class="b-txt">保留中央 288×384，像素三色取绝对均值，捕获局部运动峰</text>
+  <text x="614" y="410" class="b-mono">每路取 Top-256 / 768 / 1600 / 3200 / 6400 像素均值</text>
+  <rect x="614" y="424" width="292" height="34" rx="7" fill="#ffffff" stroke="#6a4c93" stroke-width="1.2"/>
+  <text x="760" y="445" text-anchor="middle" class="b-mono" fill="#513575">3 路 × 5 档均值 × 缩放因子 4 → [B, 15]</text>
+
+  <!-- Branch 3: Eye & Time Hint -->
+  <rect x="596" y="492" width="328" height="92" rx="11" fill="#fbf0d9" stroke="#b87a14" stroke-width="1.7"/>
+  <text x="614" y="516" class="b-title" fill="#9c650c">分支 3 · 眼动与时间标量线索</text>
+  <text x="614" y="538" class="b-mono">(eye − old)/20 [2] + cmd/20 [2] + 配置 [1] + 时刻 [1]</text>
+  <text x="614" y="562" class="b-txt">无硬编码切换规则，由读出层联合视觉特征学习加权 → [B, 6]</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <line x1="518" y1="194" x2="590" y2="194" stroke="#2d5d9b" stroke-width="1.9" marker-end="url(#a-blue)"/>
+  <path d="M 518 318 C 554 318, 554 222, 590 222" fill="none" stroke="#b87a14" stroke-width="1.8" marker-end="url(#a-amber)"/>
+  <path d="M 518 456 C 562 456, 562 246, 590 246" fill="none" stroke="#087f79" stroke-width="1.9" marker-end="url(#a-teal)"/>
+  <!-- Residual paths -> Branch 2 (dotted) -->
+  <path d="M 518 216 C 546 216, 546 376, 590 376" fill="none" stroke="#435967" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#a-ink)"/>
+  <path d="M 518 342 C 552 342, 552 396, 590 396" fill="none" stroke="#b87a14" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a-amber)"/>
+  <path d="M 518 476 C 558 476, 558 416, 590 416" fill="none" stroke="#087f79" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#a-teal)"/>
+  <!-- Inputs -> Branch 3 (bottom dashed bus) -->
+  <path d="M 132 410 L 132 426 L 260 426 L 260 554 L 590 554" fill="none" stroke="#b87a14" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a-amber)"/>
+  <path d="M 232 564 L 590 564" fill="none" stroke="#087f79" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a-teal)"/>
+
+  <!-- ================= COL 4: Fusion & Readout ================= -->
+  <rect x="984" y="182" width="264" height="106" rx="11" fill="#ffffff" stroke="#142c3a" stroke-width="2.0"/>
+  <text x="1116" y="208" text-anchor="middle" class="b-title" fill="#142c3a">特征拼接 [B, 85]</text>
+  <text x="1116" y="232" text-anchor="middle" class="b-mono">CNN [64] + 残差能量 [15]</text>
+  <text x="1116" y="252" text-anchor="middle" class="b-mono">+ 眼动时间线索 [6]</text>
+  <text x="1116" y="272" text-anchor="middle" class="b-txt">早、晚读出各自独立前向一次</text>
+
+  <rect x="984" y="324" width="264" height="122" rx="11" fill="#edf8f7" stroke="#087f79" stroke-width="2.0"/>
+  <text x="1116" y="349" text-anchor="middle" class="b-title" fill="#066661">三层 MLP 读出头</text>
+  <text x="1116" y="372" text-anchor="middle" class="b-mono">Linear(85 → 64) + SiLU</text>
+  <text x="1116" y="392" text-anchor="middle" class="b-mono">Linear(64 → 32) + SiLU</text>
+  <text x="1116" y="412" text-anchor="middle" class="b-mono">Linear(32 → 1) → logit</text>
+  <text x="1116" y="432" text-anchor="middle" class="b-txt">推理时经 Sigmoid 得目标运动分数</text>
+
+  <rect x="984" y="480" width="264" height="104" rx="11" fill="#fdf2ee" stroke="#c24b29" stroke-width="2.0"/>
+  <text x="1116" y="505" text-anchor="middle" class="b-title" fill="#a0391b">共同冻结阈值判决</text>
+  <text x="1116" y="528" text-anchor="middle" class="b-mono">早期 t = 7 ：阈值 0.7131</text>
+  <text x="1116" y="548" text-anchor="middle" class="b-mono">晚期 t = 24：阈值 0.7311</text>
+  <text x="1116" y="570" text-anchor="middle" class="b-title" fill="#c24b29">输出：目标红球 动 / 静</text>
+
+  <!-- Arrows Col 3 -> Col 4 -->
+  <path d="M 924 216 C 954 216, 954 216, 978 216" fill="none" stroke="#2d5d9b" stroke-width="2.2" marker-end="url(#a-blue)"/>
+  <path d="M 924 398 C 954 398, 954 240, 978 240" fill="none" stroke="#6a4c93" stroke-width="2.2" marker-end="url(#a-purple)"/>
+  <path d="M 924 538 C 962 538, 962 264, 978 264" fill="none" stroke="#b87a14" stroke-width="2.0" marker-end="url(#a-amber)"/>
+  <line x1="1116" y1="288" x2="1116" y2="318" stroke="#142c3a" stroke-width="2.2" marker-end="url(#a-ink)"/>
+  <line x1="1116" y1="446" x2="1116" y2="474" stroke="#c24b29" stroke-width="2.2" marker-end="url(#a-rust)"/>
+
+  <!-- Bottom Controlled Comparison Banner -->
+  <rect x="32" y="612" width="1216" height="92" rx="12" fill="#ffffff" stroke="#087f79" stroke-width="1.6"/>
+  <text x="52" y="639" class="b-title" fill="#087f79">严格消融与训练口径（CD+ vs CD−）：</text>
+  <text x="52" y="663" class="footnote">• 训练配置完全一致：AdamW（lr = 0.0018，权重衰减 0.0005）、二元交叉熵（BCEWithLogits）、批大小 96、训练 16 轮，分别在随机种子 0 / 1 / 2 上独立拟合权重。</text>
+  <text x="52" y="686" class="footnote">• 对照性质：CD− 在训练与测试全程均将指令通道置零（不是对同一套权重临时拔线）；每轮循环覆盖 5 档延迟并随机抽取早/晚读出时刻，最终以 CD+ 开发集阈值共同裁决。</text>
+</svg>

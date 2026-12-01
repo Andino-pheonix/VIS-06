@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+  <defs>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 22.5px; font-weight: 700; fill: #142c3a; }
+      .subtitle { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 13px; fill: #435967; }
+      .panel-title { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 14.5px; font-weight: 700; fill: #142c3a; }
+      .axis-lbl { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 12.2px; fill: #354b58; font-weight: 600; }
+      .tick { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11.2px; fill: #556a78; }
+      .val { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11px; font-weight: 700; }
+      .annot { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11.4px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11.3px; fill: #435967; }
+    </style>
+    <marker id="ar-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#c24b29"/>
+    </marker>
+    <marker id="ar-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#087f79"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="560" fill="#f7f5ef"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="title">核心发现：本体反馈空档期靠伴随放电守住 88%，反馈到达后对照组恢复至 87%</text>
+  <text x="36" y="65" class="subtitle">因子留出集（32 房 / 768 试次，3 个随机种子等权平均）；误差棒为按房间配对 bootstrap 95% 置信区间</text>
+  <line x1="36" y1="82" x2="1244" y2="82" stroke="#d4dbd7" stroke-width="1.4"/>
+
+  <!-- ================= PANEL A: Early Readout t=7 ================= -->
+  <rect x="36" y="98" width="594" height="416" rx="13" fill="#ffffff" stroke="#d4dbd7" stroke-width="1.3"/>
+  <text x="333" y="126" text-anchor="middle" class="panel-title">A. 早期读出（t = 7，落稳后约 33 ms）</text>
+
+  <!-- Feedback gap zone shading (from between 3 and 6 to right edge) -->
+  <rect x="280" y="150" width="318" height="300" fill="#fdf1ec" opacity="0.88"/>
+  <text x="439" y="438" text-anchor="middle" class="annot" fill="#c24b29">本体反馈滞后、未到或缺失</text>
+
+  <!-- Horizontal Grid Lines: y=150 (100%), 200 (90%), 250 (80%), 300 (70%), 350 (60%), 400 (50%), 450 (40%) -->
+  <g stroke="#e6ece9" stroke-width="1">
+    <line x1="88" y1="150" x2="598" y2="150"/>
+    <line x1="88" y1="200" x2="598" y2="200"/>
+    <line x1="88" y1="250" x2="598" y2="250"/>
+    <line x1="88" y1="300" x2="598" y2="300"/>
+    <line x1="88" y1="350" x2="598" y2="350"/>
+    <line x1="88" y1="450" x2="598" y2="450"/>
+  </g>
+  <!-- 50% baseline -->
+  <line x1="88" y1="400" x2="598" y2="400" stroke="#7d8f9a" stroke-width="1.3" stroke-dasharray="5 4"/>
+
+  <!-- Y Ticks -->
+  <g text-anchor="end" class="tick">
+    <text x="80" y="154">100%</text>
+    <text x="80" y="204">90%</text>
+    <text x="80" y="254">80%</text>
+    <text x="80" y="304">70%</text>
+    <text x="80" y="354">60%</text>
+    <text x="80" y="404">50%</text>
+    <text x="80" y="454">40%</text>
+  </g>
+  <text x="49" y="300" text-anchor="middle" transform="rotate(-90 49 300)" class="axis-lbl">正确率（%）</text>
+
+  <!-- Axes -->
+  <line x1="88" y1="150" x2="88" y2="450" stroke="#142c3a" stroke-width="1.3"/>
+  <line x1="88" y1="450" x2="598" y2="450" stroke="#142c3a" stroke-width="1.3"/>
+
+  <!-- Early CD+ line (0,3,6,10) + missing separate -->
+  <polyline fill="none" stroke="#087f79" stroke-width="2.8" points="118.6,177.6 225.7,179.5 332.8,211.0 439.9,208.4"/>
+  <!-- Error bars CD+ -->
+  <g stroke="#087f79" stroke-width="1.8">
+    <line x1="118.6" y1="171.5" x2="118.6" y2="183.9"/><line x1="113.6" y1="171.5" x2="123.6" y2="171.5"/><line x1="113.6" y1="183.9" x2="123.6" y2="183.9"/>
+    <line x1="225.7" y1="173.0" x2="225.7" y2="186.5"/><line x1="220.7" y1="173.0" x2="230.7" y2="173.0"/><line x1="220.7" y1="186.5" x2="230.7" y2="186.5"/>
+    <line x1="332.8" y1="203.0" x2="332.8" y2="218.8"/><line x1="327.8" y1="203.0" x2="337.8" y2="203.0"/><line x1="327.8" y1="218.8" x2="337.8" y2="218.8"/>
+    <line x1="439.9" y1="200.6" x2="439.9" y2="216.4"/><line x1="434.9" y1="200.6" x2="444.9" y2="200.6"/><line x1="434.9" y1="216.4" x2="444.9" y2="216.4"/>
+    <line x1="557.2" y1="200.8" x2="557.2" y2="216.4"/><line x1="552.2" y1="200.8" x2="562.2" y2="200.8"/><line x1="552.2" y1="216.4" x2="562.2" y2="216.4"/>
+  </g>
+  <g fill="#087f79" stroke="#ffffff" stroke-width="1.5">
+    <circle cx="118.6" cy="177.6" r="6"/>
+    <circle cx="225.7" cy="179.5" r="6"/>
+    <circle cx="332.8" cy="211.0" r="6"/>
+    <circle cx="439.9" cy="208.4" r="6"/>
+    <circle cx="557.2" cy="208.4" r="6"/>
+  </g>
+  <g text-anchor="middle" class="val" fill="#066661">
+    <text x="118.6" y="164">94.5%</text>
+    <text x="225.7" y="166">94.1%</text>
+    <text x="332.8" y="196">87.8%</text>
+    <text x="439.9" y="193">88.3%</text>
+    <text x="557.2" y="193">88.3%</text>
+  </g>
+
+  <!-- Early CD- line (0,3,6,10) + missing separate -->
+  <polyline fill="none" stroke="#c24b29" stroke-width="2.8" points="118.6,216.8 225.7,241.8 332.8,399.8 439.9,400.0"/>
+  <g stroke="#c24b29" stroke-width="1.8">
+    <line x1="118.6" y1="209.0" x2="118.6" y2="224.7"/><line x1="113.6" y1="209.0" x2="123.6" y2="209.0"/><line x1="113.6" y1="224.7" x2="123.6" y2="224.7"/>
+    <line x1="225.7" y1="230.7" x2="225.7" y2="252.9"/><line x1="220.7" y1="230.7" x2="230.7" y2="230.7"/><line x1="220.7" y1="252.9" x2="230.7" y2="252.9"/>
+  </g>
+  <g fill="#c24b29" stroke="#ffffff" stroke-width="1.5">
+    <rect x="113.1" y="211.3" width="11" height="11" rx="1.5"/>
+    <rect x="220.2" y="236.3" width="11" height="11" rx="1.5"/>
+    <rect x="327.3" y="394.3" width="11" height="11" rx="1.5"/>
+    <rect x="434.4" y="394.5" width="11" height="11" rx="1.5"/>
+    <rect x="551.7" y="394.5" width="11" height="11" rx="1.5"/>
+  </g>
+  <g text-anchor="middle" class="val" fill="#b33d1c">
+    <text x="118.6" y="241">86.6%</text>
+    <text x="225.7" y="269">81.6%</text>
+    <text x="332.8" y="387">50.0%</text>
+    <text x="439.9" y="387">50.0%</text>
+    <text x="557.2" y="387">50.0%</text>
+  </g>
+
+  <!-- Callout Panel A -->
+  <rect x="110" y="302" width="174" height="58" rx="7" fill="#ffffff" stroke="#c24b29" stroke-width="1.2"/>
+  <text x="120" y="322" class="annot" fill="#c24b29">6 帧起断崖跌至 50%</text>
+  <text x="120" y="340" class="tick" fill="#8c3218">d′ ≈ 0，AUC ≈ 0.53</text>
+  <text x="120" y="354" class="tick" fill="#8c3218">10 帧/缺失下全判静止</text>
+  <line x1="284" y1="342" x2="324" y2="391" stroke="#c24b29" stroke-width="1.5" marker-end="url(#ar-rust)"/>
+
+  <!-- X Ticks Panel A -->
+  <g text-anchor="middle" class="tick">
+    <text x="118.6" y="470">0 帧</text><text x="118.6" y="485">(即时)</text>
+    <text x="225.7" y="470">3 帧</text><text x="225.7" y="485">(50 ms)</text>
+    <text x="332.8" y="470">6 帧</text><text x="332.8" y="485">(100 ms)</text>
+    <text x="439.9" y="470">10 帧</text><text x="439.9" y="485">(167 ms)</text>
+    <text x="557.2" y="470" font-weight="700" fill="#142c3a">缺失</text><text x="557.2" y="485">(全程无)</text>
+  </g>
+
+  <!-- Legend in Panel A -->
+  <rect x="342" y="256" width="236" height="58" rx="8" fill="#ffffff" stroke="#d4dbd7" stroke-width="1.1"/>
+  <line x1="356" y1="276" x2="384" y2="276" stroke="#087f79" stroke-width="2.6"/>
+  <circle cx="370" cy="276" r="5" fill="#087f79" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="394" y="280" class="annot" fill="#066661">CD+（伴随放电完整网络）</text>
+  <line x1="356" y1="298" x2="384" y2="298" stroke="#c24b29" stroke-width="2.6"/>
+  <rect x="365" y="293" width="10" height="10" rx="1.5" fill="#c24b29" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="394" y="302" class="annot" fill="#b33d1c">CD−（指令置零对照组）</text>
+
+  <!-- ================= PANEL B: Late Readout t=24 ================= -->
+  <rect x="648" y="98" width="596" height="416" rx="13" fill="#ffffff" stroke="#d4dbd7" stroke-width="1.3"/>
+  <text x="946" y="126" text-anchor="middle" class="panel-title">B. 晚期读出（t = 24，落稳后约 317 ms）</text>
+
+  <!-- Shading: arrived vs missing -->
+  <rect x="688" y="150" width="388" height="300" fill="#eef7f6" opacity="0.72"/>
+  <rect x="1102" y="150" width="96" height="300" fill="#fdf1ec" opacity="0.88"/>
+  <text x="882" y="438" text-anchor="middle" class="annot" fill="#087f79">有限延迟档本体反馈均已完整到达</text>
+  <text x="1150" y="438" text-anchor="middle" class="annot" fill="#c24b29">全程缺失</text>
+
+  <!-- Horizontal Grid Lines -->
+  <g stroke="#e6ece9" stroke-width="1">
+    <line x1="688" y1="150" x2="1198" y2="150"/>
+    <line x1="688" y1="200" x2="1198" y2="200"/>
+    <line x1="688" y1="250" x2="1198" y2="250"/>
+    <line x1="688" y1="300" x2="1198" y2="300"/>
+    <line x1="688" y1="350" x2="1198" y2="350"/>
+    <line x1="688" y1="450" x2="1198" y2="450"/>
+  </g>
+  <line x1="688" y1="400" x2="1198" y2="400" stroke="#7d8f9a" stroke-width="1.3" stroke-dasharray="5 4"/>
+
+  <g text-anchor="end" class="tick">
+    <text x="680" y="154">100%</text>
+    <text x="680" y="204">90%</text>
+    <text x="680" y="254">80%</text>
+    <text x="680" y="304">70%</text>
+    <text x="680" y="354">60%</text>
+    <text x="680" y="404">50%</text>
+    <text x="680" y="454">40%</text>
+  </g>
+  <line x1="688" y1="150" x2="688" y2="450" stroke="#142c3a" stroke-width="1.3"/>
+  <line x1="688" y1="450" x2="1198" y2="450" stroke="#142c3a" stroke-width="1.3"/>
+
+  <!-- Late CD+ -->
+  <polyline fill="none" stroke="#087f79" stroke-width="2.8" points="718.6,176.5 825.7,176.5 932.8,176.5 1039.9,176.5"/>
+  <g stroke="#087f79" stroke-width="1.8">
+    <line x1="718.6" y1="170.8" x2="718.6" y2="182.1"/>
+    <line x1="825.7" y1="170.8" x2="825.7" y2="182.1"/>
+    <line x1="932.8" y1="170.8" x2="932.8" y2="182.1"/>
+    <line x1="1039.9" y1="170.8" x2="1039.9" y2="182.1"/>
+    <line x1="1157.2" y1="201.0" x2="1157.2" y2="216.6"/><line x1="1152.2" y1="201.0" x2="1162.2" y2="201.0"/><line x1="1152.2" y1="216.6" x2="1162.2" y2="216.6"/>
+  </g>
+  <g fill="#087f79" stroke="#ffffff" stroke-width="1.5">
+    <circle cx="718.6" cy="176.5" r="6"/>
+    <circle cx="825.7" cy="176.5" r="6"/>
+    <circle cx="932.8" cy="176.5" r="6"/>
+    <circle cx="1039.9" cy="176.5" r="6"/>
+    <circle cx="1157.2" cy="208.8" r="6"/>
+  </g>
+  <g text-anchor="middle" class="val" fill="#066661">
+    <text x="879" y="164">0 / 3 / 6 / 10 帧均为 94.7%（d′ = 3.22）</text>
+    <text x="1157.2" y="194">88.2%</text>
+  </g>
+
+  <!-- Late CD- -->
+  <polyline fill="none" stroke="#c24b29" stroke-width="2.8" points="718.6,216.2 825.7,216.2 932.8,216.2 1039.9,216.2"/>
+  <g stroke="#c24b29" stroke-width="1.8">
+    <line x1="718.6" y1="208.4" x2="718.6" y2="224.2"/>
+    <line x1="825.7" y1="208.4" x2="825.7" y2="224.2"/>
+    <line x1="932.8" y1="208.4" x2="932.8" y2="224.2"/>
+    <line x1="1039.9" y1="208.4" x2="1039.9" y2="224.2"/>
+  </g>
+  <g fill="#c24b29" stroke="#ffffff" stroke-width="1.5">
+    <rect x="713.1" y="210.7" width="11" height="11" rx="1.5"/>
+    <rect x="820.2" y="210.7" width="11" height="11" rx="1.5"/>
+    <rect x="927.3" y="210.7" width="11" height="11" rx="1.5"/>
+    <rect x="1034.4" y="210.7" width="11" height="11" rx="1.5"/>
+    <rect x="1151.7" y="394.5" width="11" height="11" rx="1.5"/>
+  </g>
+  <g text-anchor="middle" class="val" fill="#b33d1c">
+    <text x="879" y="241">0 / 3 / 6 / 10 帧均恢复至 86.8%（d′ = 2.83）</text>
+    <text x="1157.2" y="387">50.0%</text>
+  </g>
+
+  <!-- Recovery Callout Panel B -->
+  <rect x="758" y="294" width="238" height="62" rx="7" fill="#ffffff" stroke="#087f79" stroke-width="1.2"/>
+  <text x="770" y="315" class="annot" fill="#087f79">晚期读出时，6 / 10 帧档已恢复</text>
+  <text x="770" y="333" class="tick" fill="#354b58">CD− 由 50.0% 跳回 86.8%（AUC=0.978）</text>
+  <text x="770" y="348" class="tick" fill="#354b58">但“缺失”档因始终无反馈仍停在 50.0%</text>
+  <line x1="984" y1="294" x2="1026" y2="225" stroke="#087f79" stroke-width="1.5" marker-end="url(#ar-teal)"/>
+
+  <!-- X Ticks Panel B -->
+  <g text-anchor="middle" class="tick">
+    <text x="718.6" y="470">0 帧</text><text x="718.6" y="485">(即时)</text>
+    <text x="825.7" y="470">3 帧</text><text x="825.7" y="485">(50 ms)</text>
+    <text x="932.8" y="470">6 帧</text><text x="932.8" y="485">(100 ms)</text>
+    <text x="1039.9" y="470">10 帧</text><text x="1039.9" y="485">(167 ms)</text>
+    <text x="1157.2" y="470" font-weight="700" fill="#142c3a">缺失</text><text x="1157.2" y="485">(全程无)</text>
+  </g>
+
+  <!-- Footnote -->
+  <text x="36" y="542" class="footnote">注：缺失档单独绘点以区分有限延迟；“50% 虚线”为动/静平衡试次的基准线；早期与晚期分别采用各自冻结的开发共同阈值（0.7131 与 0.7311）。</text>
+</svg>

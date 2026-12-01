@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780">
+  <defs>
+    <style>
+      .title { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 25px; font-weight: 700; fill: #142c3a; }
+      .subtitle { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 13.5px; fill: #435967; }
+      .sec-title { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 14.5px; font-weight: 700; fill: #142c3a; }
+      .box-title { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 13px; font-weight: 700; }
+      .box-body { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11.2px; fill: #354b58; }
+      .stage-hdr { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 12.2px; font-weight: 700; fill: #ffffff; }
+      .stage-bio { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11.2px; font-weight: 700; fill: #142c3a; }
+      .stage-sim { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 10.8px; fill: #3b505d; }
+      .badge-txt { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 10.4px; font-weight: 700; }
+      .label-sm { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11px; font-weight: 700; }
+      .footnote { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 11.5px; fill: #4d6270; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#087f79"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2d5d9b"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#b87a14"/>
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#142c3a"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#c24b29"/>
+    </marker>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="1280" height="780" fill="#f7f5ef"/>
+
+  <!-- Header -->
+  <text x="32" y="42" class="title">跨扫视稳定机制与模型设计对照</text>
+  <text x="32" y="68" class="subtitle">上层列出生物学研究涉及的信号与现象，下层展示一次模拟扫视中的计算步骤。</text>
+  <line x1="32" y1="84" x2="1248" y2="84" stroke="#d4dbd7" stroke-width="1.4"/>
+
+  <!-- ================= UPPER PANEL: Eye + Brain Circuit ================= -->
+  <rect x="32" y="98" width="1216" height="366" rx="14" fill="#fbfaf6" stroke="#d4dbd7" stroke-width="1.3"/>
+  <text x="52" y="124" class="sec-title">上层 · 跨扫视稳定相关的生物信号与现象</text>
+
+  <!-- Left: External Scene Card -->
+  <rect x="52" y="148" width="178" height="230" rx="12" fill="#ffffff" stroke="#b9c6cc" stroke-width="1.4"/>
+  <text x="141" y="172" text-anchor="middle" class="box-title" fill="#142c3a">外部三维场景</text>
+  <!-- Static background markers -->
+  <circle cx="84" cy="212" r="11" fill="#c3cdd3" stroke="#7c8e99" stroke-width="1.2"/>
+  <circle cx="196" cy="208" r="10" fill="#c3cdd3" stroke="#7c8e99" stroke-width="1.2"/>
+  <circle cx="86" cy="316" r="10" fill="#c3cdd3" stroke="#7c8e99" stroke-width="1.2"/>
+  <circle cx="194" cy="320" r="11" fill="#c3cdd3" stroke="#7c8e99" stroke-width="1.2"/>
+  <text x="141" y="216" text-anchor="middle" class="box-body" fill="#5e7280">静止背景</text>
+  <!-- Red target ghost -> moved -->
+  <circle cx="114" cy="264" r="14" fill="#f7c8ba" stroke="#c24b29" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <circle cx="166" cy="248" r="15" fill="#c24b29" stroke="#7d250d" stroke-width="1.4"/>
+  <line x1="128" y1="259" x2="148" y2="253" stroke="#c24b29" stroke-width="2.2" marker-end="url(#arr-rust)"/>
+  <text x="141" y="352" text-anchor="middle" class="label-sm" fill="#c24b29">目标红球（可能真实移动）</text>
+  <text x="141" y="368" text-anchor="middle" class="box-body">虚线为扫前原位</text>
+
+  <!-- Stylized Rotating Virtual Eye -->
+  <g transform="translate(342, 264)">
+    <!-- Gaze rays to scene -->
+    <line x1="-68" y1="0" x2="-110" y2="-48" stroke="#8ea0ab" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="-68" y1="0" x2="-110" y2="38" stroke="#087f79" stroke-width="2.0"/>
+    <!-- Sclera -->
+    <circle cx="0" cy="0" r="68" fill="#ffffff" stroke="#142c3a" stroke-width="2.4"/>
+    <!-- Lens/Cornea bulge -->
+    <path d="M -57 -34 Q -78 0 -57 34 Q -46 0 -57 -34 Z" fill="#dce8f6" stroke="#2d5d9b" stroke-width="1.8"/>
+    <!-- Retina back arc -->
+    <path d="M 32 -54 A 62 62 0 0 1 32 54" fill="none" stroke="#2d5d9b" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Curved saccade rotation arrow -->
+    <path d="M -22 -84 A 86 86 0 0 1 32 -78" fill="none" stroke="#087f79" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+    <text x="4" y="-94" text-anchor="middle" class="label-sm" fill="#087f79">快速扫视（转眼）</text>
+    <!-- Eye center caption -->
+    <text x="2" y="-12" text-anchor="middle" class="box-title" fill="#142c3a">眼球</text>
+    <text x="2" y="8" text-anchor="middle" class="box-body">视网膜画面</text>
+    <text x="2" y="24" text-anchor="middle" class="box-body">整体反向平移</text>
+    <!-- Extraocular muscle proprioceptor pill -->
+    <rect x="-66" y="80" width="132" height="32" rx="8" fill="#fbf0d9" stroke="#b87a14" stroke-width="1.5"/>
+    <text x="0" y="100" text-anchor="middle" class="label-sm" fill="#9c650c">眼外肌本体感受器</text>
+  </g>
+
+  <!-- Right: Stylized Brain Silhouette -->
+  <path d="M 552 340
+           C 532 275, 550 185, 622 142
+           C 695 98, 835 96, 955 112
+           C 1075 128, 1185 162, 1212 238
+           C 1234 302, 1205 376, 1138 402
+           C 1075 426, 985 415, 912 412
+           C 855 410, 815 438, 748 442
+           C 672 446, 578 410, 552 340 Z"
+        fill="#f0f4f7" stroke="#9ab0bd" stroke-width="2.0"/>
+  <text x="1186" y="156" text-anchor="end" class="box-body" fill="#6b7f8c" font-style="italic">视觉与眼动相关脑区</text>
+
+  <!-- Brain Station 1: Early Visual & Saccadic Suppression -->
+  <rect x="572" y="182" width="206" height="94" rx="11" fill="#dce8f6" stroke="#2d5d9b" stroke-width="1.8"/>
+  <text x="675" y="206" text-anchor="middle" class="box-title" fill="#21497c">视觉通路与扫视抑制</text>
+  <text x="675" y="227" text-anchor="middle" class="box-body">扫视期间对某些视觉</text>
+  <text x="675" y="245" text-anchor="middle" class="box-body">刺激的敏感度下降</text>
+  <text x="675" y="263" text-anchor="middle" class="box-body">例如低空间频率亮暗图样</text>
+
+  <!-- Brain Station 2a: SC -->
+  <rect x="582" y="330" width="164" height="82" rx="11" fill="#d6efed" stroke="#087f79" stroke-width="1.8"/>
+  <text x="664" y="354" text-anchor="middle" class="box-title" fill="#066661">上丘（SC）</text>
+  <text x="664" y="375" text-anchor="middle" class="box-body">发出扫视运动指令</text>
+  <text x="664" y="393" text-anchor="middle" class="box-body">同时复制伴随放电信号</text>
+
+  <!-- Brain Station 2b: MD -->
+  <rect x="786" y="332" width="166" height="78" rx="11" fill="#d6efed" stroke="#087f79" stroke-width="1.8"/>
+  <text x="869" y="356" text-anchor="middle" class="box-title" fill="#066661">丘脑背内侧核（MD）</text>
+  <text x="869" y="377" text-anchor="middle" class="box-body">伴随放电中继站</text>
+  <text x="869" y="395" text-anchor="middle" class="box-body">将转角副本提前送往皮层</text>
+
+  <!-- Brain Station 3: FEF & Predictive Remapping -->
+  <rect x="814" y="144" width="194" height="92" rx="11" fill="#d6efed" stroke="#087f79" stroke-width="2.0"/>
+  <text x="911" y="168" text-anchor="middle" class="box-title" fill="#066661">额叶眼区（FEF）</text>
+  <text x="911" y="189" text-anchor="middle" class="box-body">扫视前收到伴随放电（CD）</text>
+  <text x="911" y="207" text-anchor="middle" class="box-body">预测重映射可使部分神经元</text>
+  <text x="911" y="225" text-anchor="middle" class="box-body">提前响应未来感受野的刺激</text>
+
+  <!-- Brain Station 4: PPC Gain Field & Readout -->
+  <rect x="1032" y="202" width="174" height="154" rx="12" fill="#ece6f6" stroke="#6a4c93" stroke-width="2.0"/>
+  <text x="1119" y="227" text-anchor="middle" class="box-title" fill="#513575">顶叶眼位增益场</text>
+  <text x="1119" y="245" text-anchor="middle" class="box-title" fill="#513575">（眼位调制）</text>
+  <text x="1119" y="270" text-anchor="middle" class="box-body">同一视网膜位置的刺激</text>
+  <text x="1119" y="288" text-anchor="middle" class="box-body">在不同眼位下可引起</text>
+  <text x="1119" y="306" text-anchor="middle" class="box-body">不同强度的神经响应</text>
+
+  <!-- Arrows: Eye <-> Brain -->
+  <!-- Retina -> Visual/Suppression -->
+  <line x1="410" y1="248" x2="566" y2="230" stroke="#2d5d9b" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="488" y="226" text-anchor="middle" class="label-sm" fill="#2d5d9b">视网膜图像流</text>
+
+  <!-- SC -> Eyeball (motor command) -->
+  <path d="M 582 365 Q 480 360 400 315" fill="none" stroke="#142c3a" stroke-width="2.0" marker-end="url(#arr-ink)"/>
+  <rect x="444" y="332" width="96" height="22" rx="4" fill="#fbfaf6"/>
+  <text x="492" y="347" text-anchor="middle" class="label-sm" fill="#142c3a">扫视运动指令</text>
+
+  <!-- SC -> MD -> FEF (Corollary Discharge) -->
+  <line x1="746" y1="371" x2="780" y2="371" stroke="#087f79" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <path d="M 885 332 Q 905 286 908 242" fill="none" stroke="#087f79" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <rect x="896" y="268" width="122" height="36" rx="6" fill="#f0f4f7"/>
+  <text x="957" y="283" text-anchor="middle" class="label-sm" fill="#087f79">伴随放电 (CD)</text>
+  <text x="957" y="298" text-anchor="middle" class="box-body" fill="#087f79">早于落稳到达</text>
+
+  <!-- Proprioception (Eye muscle) -> PPC (delayed dashed) -->
+  <path d="M 408 368 C 560 460 890 470 1114 362" fill="none" stroke="#b87a14" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arr-amber)"/>
+  <rect x="751" y="435" width="160" height="24" rx="6" fill="#fbfaf6"/>
+  <text x="831" y="451" text-anchor="middle" class="label-sm" fill="#9c650c">本体眼位反馈</text>
+
+  <!-- ================= LOWER PANEL: 4-Stage Time Flow ================= -->
+  <rect x="32" y="480" width="1216" height="260" rx="14" fill="#ffffff" stroke="#d4dbd7" stroke-width="1.3"/>
+  <text x="52" y="506" class="sec-title">下层 · 虚拟眼睛的计算步骤</text>
+  <text x="1228" y="506" text-anchor="end" class="sec-title">模型设定：眼位反馈延迟 0–167 ms 或全程缺失</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(52, 520)">
+    <rect width="272" height="202" rx="11" fill="#edf8f7" stroke="#087f79" stroke-width="1.6"/>
+    <rect width="272" height="32" rx="10" fill="#087f79"/>
+    <text x="136" y="21" text-anchor="middle" class="stage-hdr">阶段 1 · 扫视计划（t = −2）</text>
+    <text x="14" y="54" class="stage-bio">生物：SC 经 MD 向 FEF 发送伴随放电</text>
+    <line x1="14" y1="68" x2="258" y2="68" stroke="#087f79" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+    <text x="14" y="88" class="stage-sim">虚拟眼睛系统：同一扫视转角同时分出</text>
+    <text x="14" y="106" class="stage-sim">真实相机旋转、带独立噪声的 CD 指令副</text>
+    <text x="14" y="124" class="stage-sim">本，以及另一路独立带噪的延迟眼位信号。</text>
+    <rect x="12" y="156" width="248" height="34" rx="7" fill="#ffffff" stroke="#087f79" stroke-width="1"/>
+    <text x="136" y="177" text-anchor="middle" class="badge-txt" fill="#066661">显式建模：信号内容、独立噪声与时差</text>
+  </g>
+  <line x1="326" y1="620" x2="352" y2="620" stroke="#142c3a" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(358, 520)">
+    <rect width="272" height="202" rx="11" fill="#eef4fb" stroke="#2d5d9b" stroke-width="1.6"/>
+    <rect width="272" height="32" rx="10" fill="#2d5d9b"/>
+    <text x="136" y="21" text-anchor="middle" class="stage-hdr">阶段 2 · 扫视执行（t = 0 → 5）</text>
+    <text x="14" y="54" class="stage-bio">生物：扫视抑制降低扫视期视觉干扰</text>
+    <line x1="14" y1="68" x2="258" y2="68" stroke="#2d5d9b" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+    <text x="14" y="88" class="stage-sim">虚拟眼睛系统：相机在 100 ms 内平滑转</text>
+    <text x="14" y="106" class="stage-sim">向；分类网络仅读取扫前 (t=−1) 与落稳</text>
+    <text x="14" y="124" class="stage-sim">(t=5) 两帧清晰画面，跳过扫视中间帧。</text>
+    <rect x="12" y="156" width="248" height="34" rx="7" fill="#ffffff" stroke="#2d5d9b" stroke-width="1"/>
+    <text x="136" y="177" text-anchor="middle" class="badge-txt" fill="#21497c">工程简化：两帧取样门控，无曝光模糊</text>
+  </g>
+  <line x1="632" y1="620" x2="658" y2="620" stroke="#142c3a" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(664, 520)">
+    <rect width="272" height="202" rx="11" fill="#fdf2ee" stroke="#c24b29" stroke-width="1.6"/>
+    <rect width="272" height="32" rx="10" fill="#c24b29"/>
+    <text x="136" y="21" text-anchor="middle" class="stage-hdr">阶段 3 · 落稳初期（t = 7, +33 ms）</text>
+    <text x="14" y="54" class="stage-bio">机制参照：扫视前后可见预测重映射</text>
+    <line x1="14" y1="68" x2="258" y2="68" stroke="#c24b29" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+    <text x="14" y="88" class="stage-sim">虚拟眼睛系统：用提前到达的 CD 转角将</text>
+    <text x="14" y="106" class="stage-sim">扫前图重投影至扫后视角，抵消背景平</text>
+    <text x="14" y="124" class="stage-sim">移，让真正移动的目标在残差中凸显。</text>
+    <rect x="12" y="156" width="248" height="34" rx="7" fill="#ffffff" stroke="#c24b29" stroke-width="1"/>
+    <text x="136" y="177" text-anchor="middle" class="badge-txt" fill="#a0391b">功能近似：几何旋转对齐，未测感受野</text>
+  </g>
+  <line x1="938" y1="620" x2="964" y2="620" stroke="#142c3a" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(970, 520)">
+    <rect width="258" height="202" rx="11" fill="#f4f0fa" stroke="#6a4c93" stroke-width="1.6"/>
+    <rect width="258" height="32" rx="10" fill="#6a4c93"/>
+    <text x="129" y="21" text-anchor="middle" class="stage-hdr">阶段 4 · 落稳后期（t = 24, +317 ms）</text>
+    <text x="14" y="54" class="stage-bio">机制参照：眼位可调制视觉响应</text>
+    <line x1="14" y1="68" x2="244" y2="68" stroke="#6a4c93" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+    <text x="14" y="88" class="stage-sim">虚拟眼睛系统：有限延迟档已收到眼位，</text>
+    <text x="14" y="106" class="stage-sim">用于重投影；CNN 特征、中央残差与</text>
+    <text x="14" y="124" class="stage-sim">眼动线索汇总至 MLP 输出动/静判决。</text>
+    <rect x="12" y="156" width="234" height="34" rx="7" fill="#ffffff" stroke="#6a4c93" stroke-width="1"/>
+    <text x="129" y="177" text-anchor="middle" class="badge-txt" fill="#513575">条件融合：独立前向读出，无闭环控制</text>
+  </g>
+
+  <!-- Footnote -->
+  <text x="32" y="762" class="footnote">注：上层箭头示意相关信号，下层箭头表示模拟试次的时间顺序。各阶段的机制参照用于解释模型设计。</text>
+</svg>

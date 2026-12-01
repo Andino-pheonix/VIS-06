@@ -1,0 +1,400 @@
+{
+  "provenance": {
+    "development": "VIS-06 development partition and frozen checkpoints; no holdout inference.",
+    "historical_vis04": "VIS-04, second-round holdout_statistics.json",
+    "historical_vis05": "VIS-05, holdout4_stats.json",
+    "blue_only": "Archived probability caches, early readout, target stationary, blue moving, no micro, all shapes. Frozen threshold is specific to each version."
+  },
+  "development": {
+    "metric_gate_rooms": 8,
+    "metric_gate_trials": 48,
+    "metric_all_noise_trials": 192,
+    "metric_gate_runs": 6,
+    "metric_gate_auc": 1.0,
+    "early_all_noise": {
+      "0": {
+        "full": {
+          "metric_min": 0.9822048611111112,
+          "metric_max": 0.9914279513888888,
+          "metric_per_seed": [
+            0.9914279513888888,
+            0.9822048611111112,
+            0.9908854166666666
+          ]
+        },
+        "zero": {
+          "metric_min": 0.9529079861111112,
+          "metric_max": 0.9602864583333334,
+          "metric_per_seed": [
+            0.9548611111111112,
+            0.9602864583333334,
+            0.9529079861111112
+          ]
+        }
+      },
+      "3": {
+        "full": {
+          "metric_min": 0.9829644097222222,
+          "metric_max": 0.9931640625,
+          "metric_per_seed": [
+            0.9931640625,
+            0.9829644097222222,
+            0.9912109375
+          ]
+        },
+        "zero": {
+          "metric_min": 0.9386935763888888,
+          "metric_max": 0.9505208333333334,
+          "metric_per_seed": [
+            0.9386935763888888,
+            0.9505208333333334,
+            0.9430338541666666
+          ]
+        }
+      },
+      "6": {
+        "full": {
+          "metric_min": 0.9546440972222222,
+          "metric_max": 0.9788411458333334,
+          "metric_per_seed": [
+            0.9788411458333334,
+            0.9546440972222222,
+            0.9669053819444444
+          ]
+        },
+        "zero": {
+          "metric_min": 0.5068359375,
+          "metric_max": 0.5486111111111112,
+          "metric_per_seed": [
+            0.5422092013888888,
+            0.5486111111111112,
+            0.5068359375
+          ]
+        }
+      },
+      "10": {
+        "full": {
+          "metric_min": 0.9549696180555556,
+          "metric_max": 0.9866536458333334,
+          "metric_per_seed": [
+            0.9866536458333334,
+            0.9549696180555556,
+            0.9711371527777778
+          ]
+        },
+        "zero": {
+          "metric_min": 0.5034722222222222,
+          "metric_max": 0.5519748263888888,
+          "metric_per_seed": [
+            0.5519748263888888,
+            0.5283203125,
+            0.5034722222222222
+          ]
+        }
+      },
+      "-1": {
+        "full": {
+          "metric_min": 0.9546440972222222,
+          "metric_max": 0.9866536458333334,
+          "metric_per_seed": [
+            0.9866536458333334,
+            0.9546440972222222,
+            0.9709201388888888
+          ]
+        },
+        "zero": {
+          "metric_min": 0.5027126736111112,
+          "metric_max": 0.5575086805555556,
+          "metric_per_seed": [
+            0.5575086805555556,
+            0.5285373263888888,
+            0.5027126736111112
+          ]
+        }
+      }
+    }
+  },
+  "historical": {
+    "vis04": {
+      "noisy": {
+        "comparisons": {
+          "geometric": {
+            "delta_dprime": 2.1491393138881096,
+            "delta_fpr": -0.5763888888888888,
+            "ci_dprime": [
+              1.6378250898092164,
+              2.6923587030289458
+            ],
+            "ci_fpr": [
+              -0.6701388888888888,
+              -0.4826388888888889
+            ],
+            "seed_delta_dprime": [
+              1.9752998156960204,
+              2.5452473234972066,
+              1.9268708024711023
+            ],
+            "seed_delta_fpr": [
+              -0.5625,
+              -0.59375,
+              -0.5729166666666666
+            ],
+            "criteria": {
+              "effect": true,
+              "dprime_ci": true,
+              "fpr_ci": true,
+              "fpr_lower": true,
+              "every_seed": true
+            },
+            "passed": true
+          },
+          "zero": {
+            "delta_dprime": 0.2741863823761932,
+            "delta_fpr": -0.017361111111111112,
+            "ci_dprime": [
+              -0.060782069913796,
+              0.6084267740368705
+            ],
+            "ci_fpr": [
+              -0.03819444444444445,
+              5.782411586589357e-19
+            ],
+            "seed_delta_dprime": [
+              0.05969473636674438,
+              0.8890728168495778,
+              -0.12620840608774264
+            ],
+            "seed_delta_fpr": [
+              -0.010416666666666664,
+              -0.052083333333333336,
+              0.010416666666666666
+            ],
+            "criteria": {
+              "effect": false,
+              "dprime_ci": false,
+              "fpr_ci": false,
+              "fpr_lower": true,
+              "every_seed": false
+            },
+            "passed": false
+          }
+        },
+        "full": {
+          "accuracy": 0.9253472222222222,
+          "dprime": 3.2078180006342603
+        },
+        "zero": {
+          "accuracy": 0.9184027777777778,
+          "dprime": 2.933631618258067
+        },
+        "geometric": {
+          "accuracy": 0.65625,
+          "dprime": 1.0586786867461504
+        }
+      },
+      "parallax": {
+        "comparisons": {
+          "geometric": {
+            "delta_dprime": 2.2532995462090883,
+            "delta_fpr": -0.8645833333333334,
+            "ci_dprime": [
+              1.898992197266226,
+              2.7060657358800153
+            ],
+            "ci_fpr": [
+              -0.9131944444444445,
+              -0.8125
+            ],
+            "seed_delta_dprime": [
+              2.099258961404191,
+              2.496853788481746,
+              2.1637858887413275
+            ],
+            "seed_delta_fpr": [
+              -0.78125,
+              -0.9166666666666666,
+              -0.8958333333333333
+            ],
+            "criteria": {
+              "effect": true,
+              "dprime_ci": true,
+              "fpr_ci": true,
+              "fpr_lower": true,
+              "every_seed": true
+            },
+            "passed": true
+          },
+          "zero": {
+            "delta_dprime": -0.1364661762418792,
+            "delta_fpr": 0.020833333333333325,
+            "ci_dprime": [
+              -0.4350046738016047,
+              0.16695484449004366
+            ],
+            "ci_fpr": [
+              -0.024305555555555552,
+              0.06597222222222222
+            ],
+            "seed_delta_dprime": [
+              -0.15736111993298718,
+              0.005730709254176514,
+              -0.257768118046827
+            ],
+            "seed_delta_fpr": [
+              0.04166666666666666,
+              -0.010416666666666671,
+              0.031249999999999993
+            ],
+            "criteria": {
+              "effect": false,
+              "dprime_ci": false,
+              "fpr_ci": false,
+              "fpr_lower": false,
+              "every_seed": false
+            },
+            "passed": false
+          }
+        },
+        "full": {
+          "accuracy": 0.829861111111111,
+          "dprime": 1.9872907723113968
+        },
+        "zero": {
+          "accuracy": 0.8454861111111112,
+          "dprime": 2.1237569485532757
+        },
+        "geometric": {
+          "accuracy": 0.4895833333333333,
+          "dprime": -0.2660087738976915
+        }
+      }
+    },
+    "vis05": {
+      "early": {
+        "0": {
+          "full": {
+            "metric_accuracy": 0.9322916666666666,
+            "metric_dprime": 2.9958185061581823
+          },
+          "zero": {
+            "metric_accuracy": 0.8428819444444445,
+            "metric_dprime": 2.1211116052404417
+          }
+        },
+        "-1": {
+          "full": {
+            "metric_accuracy": 0.9053819444444443,
+            "metric_dprime": 2.6194516394902547
+          },
+          "zero": {
+            "metric_accuracy": 0.5915798611111112,
+            "metric_dprime": 0.5426015120009556
+          }
+        }
+      },
+      "primary": {
+        "value": 1.202143226571558,
+        "ci": [
+          0.9619321137879799,
+          1.4353310246934659
+        ],
+        "seed": [
+          {
+            "value": 0.7503558100693348,
+            "ci": [
+              0.45102376117514276,
+              1.0468284834561494
+            ]
+          },
+          {
+            "value": 1.9948704442151843,
+            "ci": [
+              1.7221321544346653,
+              2.2766085774618356
+            ]
+          },
+          {
+            "value": 0.8612034254301544,
+            "ci": [
+              0.5034932215519237,
+              1.1865438368661023
+            ]
+          }
+        ],
+        "passed": true,
+        "confirmatory": true
+      }
+    }
+  },
+  "blue_only": {
+    "vis05": {
+      "metric_trials": 72,
+      "0": {
+        "metric_fpr": 0.4444444444444444
+      },
+      "-1": {
+        "metric_fpr": 0.37037037037037035
+      }
+    },
+    "vis06": {
+      "metric_trials": 72,
+      "0": {
+        "metric_fpr": 0.4861111111111111
+      },
+      "-1": {
+        "metric_fpr": 0.22685185185185186
+      }
+    }
+  },
+  "zero_diagnostics": {
+    "10": {
+      "metric_positive_predictions": 0,
+      "score_auc": {
+        "metric_min": 0.5077853732638888,
+        "metric_max": 0.5499810112847222,
+        "metric_per_seed": [
+          0.5499810112847222,
+          0.5284220377604166,
+          0.5077853732638888
+        ]
+      }
+    },
+    "-1": {
+      "metric_positive_predictions": 0,
+      "score_auc": {
+        "metric_min": 0.5097317165798612,
+        "metric_max": 0.5529310438368056,
+        "metric_per_seed": [
+          0.5529310438368056,
+          0.5280693901909722,
+          0.5097317165798612
+        ]
+      }
+    }
+  },
+  "references": {
+    "deubel": {
+      "metric_year": 1996
+    },
+    "sommer_science": {
+      "metric_year": 2002
+    },
+    "sommer_nature": {
+      "metric_year": 2006
+    },
+    "duhamel": {
+      "metric_year": 1992
+    },
+    "zipser": {
+      "metric_year": 1988
+    },
+    "burr": {
+      "metric_year": 1994
+    }
+  },
+  "method": {
+    "metric_loglinear_pseudocount": 0.5,
+    "metric_ci_level": 0.95,
+    "metric_early_frame_from_landing_inclusive": 3
+  }
+}

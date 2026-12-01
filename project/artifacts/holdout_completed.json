@@ -1,0 +1,13 @@
+{
+  "completed_at": "2026-11-30T23:38:02.507353-08:00",
+  "pass_number": 1,
+  "lock_sha256": "0715f24dddeafd4563ff2821650e57b733f58852801c6eefb920d91d8ce0f86a",
+  "scores_sha256": {
+    "holdout_factorial.csv": "808881f74e25eb8dbfab94c875b14e04bd63ac4c6f4eb4f025d97a28dcdc61e0",
+    "holdout_factorial.npz": "3be89f1dae0cdb5e7fa37e82cec0023c5a9c4291da9144aec33041b3a50426f1",
+    "holdout_interference.csv": "06642d7030824f64b604d455667d5a00c715f450d816cd9f5bb29a5a8dea7e12",
+    "holdout_interference.npz": "b4b043781c45e785b4973ffa85a6763dea5dd2f36f0ec985a58aa0c0ba799e2e"
+  },
+  "evaluation_s": 117.01020560000325,
+  "elapsed_s": 117.07942500000354
+}

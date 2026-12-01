@@ -1,0 +1,17 @@
+/project/_archive/
+/.cowork/
+/project/repro_out/
+/project/runs/
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.matplotlib/
+.mpl-*/
+node_modules/
+*.tmp
+*.part
+*.log
+.DS_Store
+Thumbs.db

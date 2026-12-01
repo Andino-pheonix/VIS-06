@@ -1,0 +1,21 @@
+{
+  "opened_at": "2026-11-30T23:36:05.510045-08:00",
+  "pass_number": 1,
+  "prereg_sha256": {
+    "VIS-06_prereg.md": "fe7cdbd9cc1662c5716e9a6ca23f5f9de8058c8831ea8a630754fa1c7883a293",
+    "VIS-06_prereg.json": "38f3972e87edb64fb997665d38a494f4ddd5024510cbd98502833ed144966a85"
+  },
+  "models": {
+    "full_0.pt": "308238646ae0e9251d3ac06f88cc39a50cbb759c7689c485e1f96d41a5de8046",
+    "full_1.pt": "f301259d984948569e85a6827a4cf23a45e8ce84125ae42886d8785795363a9f",
+    "full_2.pt": "ac061676823f70ea15e08a4f94b8db5f539eb28833d8f13e83a242617b628f19",
+    "zero_0.pt": "74c0c6411cf3a79843a55ff350716e5b095ff0cb0edd4296c662313c1179fa6e",
+    "zero_1.pt": "adff0ed6653b5ac7b09a14b730fa0bcbac38ed5fd625fac546dea98c36dd73fe",
+    "zero_2.pt": "316741a8709033a2c63f75b038938a9f457fda5703823dbb0f1227ddda910e08"
+  },
+  "selection_sha256": "666afb7726d4fcd44564b54c663eeb5e8efed94e7730284c1f17511a33d42218",
+  "holdout_manifests": {
+    "holdout_factorial": "cfbe48fa38154b964ad88cadf98df89bc804650833197ee48a489d01704e779a",
+    "holdout_interference": "05c551bb2414fd0b64daa5f9ddbecbbd08919371f82b2d514d7c15dbb4b0d86e"
+  }
+}

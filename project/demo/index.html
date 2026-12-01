@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨扫视稳定实验台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="page-head">
+  <div class="brand"><span class="reticle" aria-hidden="true"></span><span>视觉实验课程</span></div>
+  <h1>跨扫视稳定实验台 <span lang="en">Trans-saccadic Stability</span></h1>
+  <p>以计算模型模拟快速扫视（Saccade）中的伴随放电（Corollary Discharge, CD）与本体眼位反馈，检验它们能否帮助区分自身眼动引起的视网膜位移和目标物体的真实运动。</p>
+</header>
+<main>
+  <section class="panel settings" aria-labelledby="settings-heading">
+    <div class="section-head"><span class="letter">A</span><h2 id="settings-heading">设置</h2></div>
+    <div class="settings-grid">
+      <div class="control"><label for="room">场景房间</label><div class="room-row"><output id="room">01</output><button type="button" id="next-room">切换房间</button></div></div>
+      <div class="control"><div class="control-row"><label for="yaw">扫视幅角 <small lang="en">Saccade Yaw</small></label><output id="yaw-label" for="yaw">向右 12°</output></div><input id="yaw" type="range" min="-18" max="18" step="1" value="12"></div>
+      <div class="control toggles">
+        <label class="ball red"><input type="checkbox" id="red" checked><span>目标物体（红球）移动</span></label>
+        <label class="ball blue"><input type="checkbox" id="blue"><span>干扰物体（蓝球）移动</span></label>
+        <small>模型只判定红球。仅蓝球移动用于检验干扰误报。</small>
+      </div>
+      <div class="control delay-control"><label for="delay">本体眼位反馈延迟 <small lang="en">Eye-position Feedback Delay</small></label>
+        <select id="delay"><option value="0">0 帧 · 即时到达</option><option value="6" selected>6 帧 · 延迟到达（约 100 ms）</option><option value="-1">缺失 · 无本体反馈</option></select>
+        <small>模拟扫视落稳初期的反馈窗口。延迟较长时，提前传入的伴随放电可能更有帮助。</small>
+      </div>
+    </div>
+    <div class="actions"><button type="button" class="primary" id="run-trial" disabled>运行实验</button><button type="button" id="randomize">随机条件</button></div>
+  </section>
+
+  <section class="panel view-panel" aria-labelledby="view-heading">
+    <div class="section-head"><span class="letter">B</span><h2 id="view-heading">模型视角</h2><output class="status" id="preview-status" aria-live="polite">请在 A 区配置实验条件后，点击「运行实验」</output></div>
+    <div class="view-grid">
+      <div class="view-item">
+        <div class="view-title"><h3>固定视角</h3><span>相机不转 · 观察物体实际移动</span></div>
+        <div class="image-stack">
+          <canvas id="fixed-rgb" width="512" height="384" role="img" aria-label="固定相机渲染的同一三维场景"></canvas>
+          <canvas id="fixed-overlay" width="512" height="384" aria-hidden="true"></canvas>
+        </div>
+        <div class="legend"><span><i class="symbol ring"></i>移动物体的起点</span></div>
+      </div>
+      <div class="view-item">
+        <div class="view-title"><h3>扫视视角</h3><span id="input-label">相机随眼睛转动</span></div>
+        <div class="image-stack">
+          <canvas id="rgb" width="512" height="384" role="img" aria-label="虚拟眼睛扫视的逐帧图像"></canvas>
+          <canvas id="overlay" width="512" height="384" aria-hidden="true"></canvas>
+        </div>
+        <div class="legend"><span><i class="symbol dot"></i>当前注视</span><span><i class="symbol ring"></i>中央凹示意</span><span><i class="symbol dash"></i>扫视路径</span><span><i class="symbol end"></i>落点</span></div>
+      </div>
+    </div>
+    <div class="transport">
+      <div class="transport-buttons">
+        <button type="button" id="play" disabled>重播</button>
+        <button type="button" id="pause" disabled>暂停</button>
+        <button type="button" id="prev" disabled aria-label="上一帧">上帧</button>
+        <button type="button" id="next" disabled aria-label="下一帧">下帧</button>
+      </div>
+      <div class="scrub">
+        <label class="sr-only" for="frame">时间线当前帧</label>
+        <input id="frame" type="range" min="-1" max="7" value="-1" disabled>
+        <div class="ticks"><span>扫视前 (t=−1)</span><span>扫视落稳 (t=5)</span><span>早期读出 (t=7)</span></div>
+      </div>
+      <div class="frame-status"><output id="frame-label" for="frame">当前帧 −1</output><span id="readout-label">落稳后第 3 帧判定</span></div>
+    </div>
+    <div class="view-support">
+      <div>
+        <p class="footnote">左右同步播放同一次试验。左侧固定在扫视前的相机位置和朝向，可以看清球的实际位移。右侧显示转眼时的画面变化。</p>
+        <p class="footnote">模型只接收右侧标记为「模型输入」的扫前和落稳原图。两种视角的中间画面和标记仅用于观察。</p>
+      </div>
+      <div class="view-item map-card">
+        <div class="view-title"><h3>房间俯视图</h3><span>视野与物体真实位移</span></div>
+        <canvas id="map" width="480" height="384" role="img" aria-label="眼睛位置、视野扇形、红蓝球和扫视方向的俯视图"></canvas>
+        <div class="legend"><span><i class="symbol dot"></i>眼睛</span><span><i class="symbol field"></i>当前视野</span><span><i class="symbol dash"></i>扫视方向</span><span><i class="symbol ring"></i>物体原位</span><span>→ 位移方向</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel results" aria-labelledby="results-heading">
+    <div class="section-head"><span class="letter">C</span><h2 id="results-heading">结果</h2><span id="device" class="status"></span></div>
+    <p class="result-status" id="result-status" role="status">请在 A 区配置实验条件后，点击「运行实验」</p>
+    <div id="trial-output">
+    <div class="trial-head"><h3>本次试次</h3><output id="truth">等待计算</output><output id="agreement"></output></div>
+    <div class="predictions">
+      <div class="prediction"><div class="prediction-head"><h4>伴随放电模型 <small>完整网络 · CD+</small></h4><span class="verdict" id="full-verdict"></span></div><p class="footnote">接收提前传入的扫视指令副本，用于补偿视角变化。</p><output id="full-decision">—</output><div><span>目标运动读出分数</span><output id="full-probability">—</output></div><progress id="full-progress" max="1" value="0" aria-label="完整网络红球移动概率"></progress></div>
+      <div class="prediction zero"><div class="prediction-head"><h4>无伴随放电对照 <small>指令置零 · CD−</small></h4><span class="verdict" id="zero-verdict"></span></div><p class="footnote">消融对照。伴随放电输入置零，保留视觉与可用的本体眼位反馈。</p><output id="zero-decision">—</output><div><span>目标运动读出分数</span><output id="zero-probability">—</output></div><progress id="zero-progress" max="1" value="0" aria-label="置零网络红球移动概率"></progress></div>
+    </div>
+    <p class="footnote" id="score-note"></p>
+    <p class="mechanism" id="mechanism" hidden></p>
+    </div>
+    <div class="comparison">
+      <div class="comparison-card" id="live-batch">
+        <h3>实时对照测试</h3>
+        <div class="run-controls"><label for="count">轮数</label><input id="count" type="number" min="4" max="80" value="20"><button type="button" class="primary" id="run" disabled>连跑 20 轮</button></div>
+        <p class="footnote">沿用当前转角和眼位延迟，每轮换新房间，轮换红蓝球动静组合。</p>
+        <p id="batch-status" role="status">等待连跑</p>
+        <table aria-label="演示房间现场正确率"><thead><tr><th>现场正确率</th><th>CD+（含伴随放电）</th><th>CD−（无伴随放电）</th></tr></thead><tbody><tr><th>全部试次</th><td id="batch-full">—</td><td id="batch-zero">—</td></tr><tr><th>干扰试次（仅蓝球移动）</th><td id="batch-trap-full">—</td><td id="batch-trap-zero">—</td></tr></tbody></table>
+      </div>
+      <div class="comparison-card archive">
+        <h3>留出集冻结基准 · VIS-06</h3>
+        <div class="effect" id="effect">—</div><p class="footnote" id="ci"></p>
+        <p class="footnote">眼位一直没到时，提前给转角带来的辨别力收益比马上到时多多少。冻结数据对三个训练种子取平均。</p>
+        <p class="frozen-accuracy" id="frozen-missing"></p>
+        <table aria-label="冻结留出陷阱题正确率"><thead><tr><th id="archive-delay">干扰试次（仅蓝球移动）</th><th>CD+（含伴随放电）</th><th>CD−（无伴随放电）</th></tr></thead><tbody><tr><th id="archive-count">冻结留出</th><td id="archive-full">—</td><td id="archive-zero">—</td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

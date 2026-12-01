@@ -1,0 +1,14 @@
+{
+  "frozen_at": "2026-11-30T23:35:56.399564-08:00",
+  "thresholds": {
+    "early": 0.7130556702613831,
+    "late": 0.7311369776725769
+  },
+  "prereg_sha256": {
+    "VIS-06_prereg.md": "fe7cdbd9cc1662c5716e9a6ca23f5f9de8058c8831ea8a630754fa1c7883a293",
+    "VIS-06_prereg.json": "38f3972e87edb64fb997665d38a494f4ddd5024510cbd98502833ed144966a85"
+  },
+  "training_sha256": "1bf8c811fc6c9da6558386348ed80b71690ce743be2352e7bca225ce6765d7cf",
+  "validity_sha256": "416c5f0f1aac473ce0a44cce23a92dfa6dfb84aec759e32d7b37e5a63b7deff8",
+  "elapsed_s": 1167.9632960000017
+}

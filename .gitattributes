@@ -1,0 +1,2 @@
+# Keep the frozen inputs byte-for-byte identical across Git checkouts.
+/project/artifacts/** -text
