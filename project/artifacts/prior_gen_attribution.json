@@ -1,0 +1,56 @@
+{
+  "_note": "Exploratory attribution analysis run on the previous-generation low-resolution model and renderer (64x48), not on the high-resolution model of this report. Cross-checked against archived source result files.",
+  "_sources": [
+    "untrained baselines: results.json (32 rooms, 768 trials)",
+    "frozen network same rooms: network_same_rooms/results.json",
+    "visual angle as command: visual_as_command/results.json",
+    "stress test: stress_test/results.json and stress_test/strip_redo/results.json",
+    "hybrid: hybrid_refine/results.json and hybrid_refine_v2/results.json"
+  ],
+  "setup": {
+    "width": 64,
+    "height": 48,
+    "eval_rooms": 32,
+    "eval_trials": 768,
+    "trials_per_class": 384,
+    "dev_rooms": 12,
+    "topk": 100,
+    "early_frame": 3
+  },
+  "ladder": {
+    "raw": {"auc": 0.4911, "dprime": -0.03},
+    "command_geometry": {"auc": 0.7980, "dprime": 1.65},
+    "network_command": {"auc": 0.9607, "auc_lo": 0.9503, "auc_hi": 0.9701, "dprime": 2.52},
+    "visual_geometry": {"auc": 0.9973, "dprime": 3.88},
+    "oracle_geometry": {"auc": 0.9976, "dprime": 4.07},
+    "network_visual": {"auc": 0.999995, "dprime": 5.61}
+  },
+  "contrasts": {
+    "network_minus_command_geometry": {"auc": 0.1627, "lo": 0.1466, "hi": 0.1790},
+    "visual_geometry_minus_network": {"auc": 0.0366, "lo": 0.0266, "hi": 0.0475}
+  },
+  "visual_angle_error": {"median_deg": 0.232, "p95_deg": 0.409},
+  "by_sigma": {
+    "s0": {"sigma": 0, "command_geometry": 0.9942, "network_command": 1.0000, "visual_geometry": 0.9946},
+    "s05": {"sigma": 0.5, "command_geometry": 0.9525, "network_command": 0.9986, "visual_geometry": 0.9977},
+    "s1": {"sigma": 1, "command_geometry": 0.8112, "network_command": 0.9792, "visual_geometry": 0.9964},
+    "s2": {"sigma": 2, "command_geometry": 0.6105, "network_command": 0.8309, "visual_geometry": 0.9991}
+  },
+  "false_alarms": {
+    "network_command_seed0": 52,
+    "network_command_seed1": 84,
+    "network_command_seed2": 44,
+    "visual_geometry": 4,
+    "network_visual_max": 1
+  },
+  "stress": {
+    "control": {"network_command": 0.972, "visual_geometry": 0.997, "network_visual": 1.000, "hybrid_v2": 1.0000, "hybrid_v2_fa": 0},
+    "large_turn": {"network_command": 0.962, "visual_geometry": 0.552, "network_visual": 0.659, "hybrid_v1": 0.9973, "hybrid_v2": 0.9996, "hybrid_v2_fa": 1.7},
+    "lowtex_25": {"network_command": 0.972, "visual_geometry": 0.995, "network_visual": 1.000, "hybrid_v2": 0.9935, "hybrid_v2_fa": 26.0},
+    "lowtex_00": {"network_command": 0.972, "visual_geometry": 0.916, "network_visual": 0.945, "hybrid_v2": 0.9831, "hybrid_v2_fa": 52.7},
+    "strip_masked": {"network_command": 0.9721, "visual_geometry": 0.5178, "network_visual": 0.5451, "hybrid_v2": 0.9721, "hybrid_v2_fa": 82.0, "visual_err_median_deg": 19.03},
+    "trans_small": {"network_command": 0.787, "visual_geometry": 0.914, "network_visual": 0.963, "hybrid_v2": 0.8908, "hybrid_v2_fa": 197.3},
+    "trans_large": {"network_command": 0.550, "visual_geometry": 0.664, "network_visual": 0.758, "hybrid_v2": 0.5691, "hybrid_v2_fa": 378.7}
+  },
+  "hybrid": {"local_radius_deg": 5}
+}

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #142c3a; }
+      .sub { font-size: 13px; fill: #435967; }
+      .ptitle { font-size: 15.5px; font-weight: 700; fill: #142c3a; }
+      .rg { font-size: 13px; font-weight: 700; fill: #142c3a; }
+      .cell { font-size: 11px; fill: #354b58; }
+      .lab { font-size: 11.5px; font-weight: 700; }
+      .note { font-size: 11px; fill: #4d6270; }
+      .bb { font-size: 11.5px; fill: #354b58; }
+    </style>
+    <marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#2d5d9b"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#6a4fb0"/></marker>
+    <radialGradient id="cx" cx="0.5" cy="0.45" r="0.65"><stop offset="0" stop-color="#fbe9e4"/><stop offset="1" stop-color="#f1d3ca"/></radialGradient>
+  </defs>
+  <rect width="1280" height="800" fill="#fbfaf6"/>
+  <text x="40" y="44" class="title">视觉通路的解剖位置：大细胞（M）与小细胞（P）两路</text>
+  <text x="40" y="68" class="sub">左：从上往下看的脑（前方朝上），只画右半球接收的通路。右：外侧膝状体与 V1 的分层放大，以及扫视附近的敏感度变化。示意图，非精确解剖，非实测数据。</text>
+
+  <!-- ===== LEFT: axial brain ===== -->
+  <rect x="20" y="86" width="700" height="700" rx="10" fill="#fff" stroke="#d8dee2"/>
+  <!-- brain outline -->
+  <path d="M370 150 C 520 150, 620 260, 630 420 C 640 590, 540 720, 370 735 C 200 720, 100 590, 110 420 C 120 260, 220 150, 370 150 Z" fill="url(#cx)" stroke="#b07a6b" stroke-width="2"/>
+  <line x1="370" y1="160" x2="370" y2="728" stroke="#c99a8c" stroke-width="2" stroke-dasharray="3 4"/>
+  <text x="380" y="178" class="note" fill="#a8786a">前</text><text x="380" y="722" class="note" fill="#a8786a">后（枕叶）</text>
+  <text x="140" y="420" class="note" fill="#a8786a">左半球</text><text x="563" y="384" class="note" fill="#a8786a">右半球</text>
+  <!-- eyes -->
+  <g>
+    <circle cx="300" cy="118" r="26" fill="#fff" stroke="#6b7c87" stroke-width="2"/><circle cx="300" cy="100" r="9" fill="#2d5d9b"/><circle cx="300" cy="96" r="4" fill="#142c3a"/>
+    <circle cx="440" cy="118" r="26" fill="#fff" stroke="#6b7c87" stroke-width="2"/><circle cx="440" cy="100" r="9" fill="#2d5d9b"/><circle cx="440" cy="96" r="4" fill="#142c3a"/>
+    <text x="210" y="112" class="rg">左眼</text><text x="476" y="112" class="rg">右眼</text>
+    <text x="476" y="130" class="cell">视网膜：伞状节细胞（M）</text>
+    <text x="476" y="146" class="cell">　　　　侏儒节细胞（P）</text>
+  </g>
+  <!-- optic nerves to chiasm (370,250) -->
+  <path d="M310 142 C 330 190, 350 225, 370 250" stroke="#8a9aa4" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M430 142 C 410 190, 390 225, 370 250" stroke="#8a9aa4" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <ellipse cx="370" cy="252" rx="22" ry="10" fill="#d9dfe3" stroke="#8a9aa4"/>
+  <text x="400" y="262" class="lab" fill="#4d6270">视交叉</text>
+  <text x="198" y="166" class="note">视神经</text>
+  <!-- optic tract to right LGN (470,420) -->
+  <path d="M384 258 C 430 300, 460 350, 468 404" stroke="#2d5d9b" stroke-width="3" fill="none"/>
+  <path d="M378 262 C 420 305, 448 352, 458 404" stroke="#6a4fb0" stroke-width="3" fill="none"/>
+  <text x="440" y="320" class="note">视束</text>
+  <!-- LGN -->
+  <path d="M440 420 C 450 398, 490 398, 500 420 C 495 440, 445 440, 440 420 Z" fill="#e3f4f1" stroke="#0f8a7e" stroke-width="2"/>
+  <text x="508" y="414" class="rg">外侧膝状体 LGN</text>
+  <text x="504" y="433" class="cell">丘脑中的中继核，分六层</text>
+  <!-- optic radiation to V1 (occipital ~ (420,700)) -->
+  <path d="M480 436 C 560 520, 520 640, 450 700" stroke="#2d5d9b" stroke-width="3" fill="none" marker-end="url(#am)"/>
+  <path d="M462 438 C 520 530, 490 640, 432 698" stroke="#6a4fb0" stroke-width="3" fill="none" marker-end="url(#ap)"/>
+  <text x="550" y="560" class="note">视辐射</text>
+  <!-- V1 -->
+  <path d="M372 700 C 400 690, 450 690, 480 705 C 470 725, 400 732, 372 726 Z" fill="#d7efe9" stroke="#0f8a7e" stroke-width="2"/>
+  <text x="488" y="724" class="rg">V1（枕叶）</text>
+  <!-- dorsal: MT (lateral, ~ (585,560)) ; ventral V2/V4 (~(470,620)) -->
+  <circle cx="590" cy="610" r="14" fill="#2d5d9b" opacity="0.85"/>
+  <text x="610" y="620" class="lab" fill="#2d5d9b">MT / MST</text>
+  <text x="610" y="636" class="cell">运动、光流</text>
+  <path d="M478 700 C 540 690, 580 660, 588 628" stroke="#2d5d9b" stroke-width="2.6" fill="none" marker-end="url(#am)"/>
+  <circle cx="300" cy="640" r="13" fill="#6a4fb0" opacity="0.85"/>
+  <text x="200" y="626" class="lab" fill="#6a4fb0">V2 / V4</text>
+  <text x="200" y="642" class="cell">形状、颜色</text>
+  <path d="M378 706 C 340 700, 316 680, 306 656" stroke="#6a4fb0" stroke-width="2.6" fill="none" marker-end="url(#ap)"/>
+  <!-- suppression marker on M path at LGN -->
+  <path d="M520 470 l12 -16 l12 16z" fill="#c24b29"/>
+  <text class="lab" fill="#c24b29"><tspan x="550" y="459">扫视附近：</tspan> <tspan x="550" y="476">M 通路被压低</tspan></text>
+  <!-- legend -->
+  <rect x="40" y="740" width="660" height="36" rx="6" fill="#f5f7f8"/>
+  <line x1="52" y1="758" x2="84" y2="758" stroke="#2d5d9b" stroke-width="3"/><text x="90" y="762" class="bb">M：亮度、快速变化、低空间频率</text>
+  <line x1="330" y1="758" x2="362" y2="758" stroke="#6a4fb0" stroke-width="3"/><text x="368" y="762" class="bb">P：精细结构、红绿颜色（受抑制较弱）</text>
+
+  <!-- ===== RIGHT: insets ===== -->
+  <rect x="740" y="86" width="520" height="700" rx="10" fill="#fff" stroke="#d8dee2"/>
+  <!-- LGN layers -->
+  <text x="760" y="114" class="ptitle">外侧膝状体：六层，两路分层</text>
+  <g fill="none" stroke-width="12">
+    <path d="M790 250 C 850 170, 1000 170, 1060 250" stroke="#d6e2f2"/>
+    <path d="M806 250 C 862 186, 988 186, 1044 250" stroke="#9db5d6"/>
+    <path d="M822 250 C 874 202, 976 202, 1028 250" stroke="#e5dcf4"/>
+    <path d="M838 250 C 886 218, 964 218, 1012 250" stroke="#cbbbeb"/>
+    <path d="M854 250 C 898 234, 952 234, 996 250" stroke="#e5dcf4"/>
+  </g>
+  <path d="M870 252 C 905 244, 945 244, 980 252" stroke="#cbbbeb" stroke-width="10" fill="none"/>
+  <text x="1070" y="214" class="lab" fill="#2d5d9b">第 1–2 层：大细胞层（M）</text>
+  <text x="1070" y="232" class="cell">细胞大、传导快</text>
+  <text x="1070" y="256" class="lab" fill="#6a4fb0">第 3–6 层：小细胞层（P）</text>
+  <text x="1070" y="274" class="cell">细胞小、分辨细节</text>
+  <text x="760" y="290" class="note">示意：腹侧（下方弧）为 M 层，背侧为 P 层；层间还有颗粒细胞（K）通路，此处略。</text>
+
+  <!-- V1 layers -->
+  <text x="760" y="330" class="ptitle">V1 的输入层：两路分别进入第 4 层不同亚层</text>
+  <g>
+    <rect x="780" y="346" width="300" height="24" fill="#f3eee9"/><text x="790" y="363" class="cell">第 2/3 层 → V2 / V4（P 为主）</text>
+    <rect x="780" y="372" width="300" height="22" fill="#eef3f8"/><text x="790" y="388" class="cell">第 4B 层 → MT（M 为主）</text>
+    <rect x="780" y="396" width="300" height="24" fill="#d6e2f2"/><text x="790" y="413" class="lab" fill="#2d5d9b">第 4Cα 层 ← M 输入</text>
+    <rect x="780" y="422" width="300" height="24" fill="#e5dcf4"/><text x="790" y="439" class="lab" fill="#6a4fb0">第 4Cβ 层 ← P 输入</text>
+    <rect x="780" y="448" width="300" height="22" fill="#f3eee9"/><text x="790" y="464" class="cell">第 5/6 层 → 上丘、LGN 反馈</text>
+  </g>
+  <text x="1092" y="414" class="note">皮层内两路</text><text x="1092" y="430" class="note">广泛交互</text>
+
+  <!-- Burr curves -->
+  <text x="760" y="510" class="ptitle">扫视附近的检测敏感度（人类行为）</text>
+  <line x1="790" y1="690" x2="1230" y2="690" stroke="#9aa8b1"/>
+  <line x1="790" y1="540" x2="790" y2="690" stroke="#9aa8b1"/>
+  <line x1="1010" y1="540" x2="1010" y2="690" stroke="#c24b29" stroke-dasharray="4 3"/>
+  <text x="984" y="708" class="note">扫视开始</text>
+  <text x="744" y="550" class="note">敏感度</text>
+  <path d="M795 560 H 940 C 975 560, 985 660, 1010 662 C 1035 660, 1050 560, 1090 560 H 1230" stroke="#2d5d9b" stroke-width="2.6" fill="none"/>
+  <path d="M795 574 H 970 C 995 574, 1000 582, 1010 582 C 1020 582, 1030 574, 1060 574 H 1230" stroke="#6a4fb0" stroke-width="2.4" stroke-dasharray="6 4" fill="none"/>
+  <text x="1090" y="604" class="lab" fill="#2d5d9b">低空间频率亮度条纹：</text>
+  <text x="1090" y="620" class="lab" fill="#2d5d9b">明显下降</text>
+  <text x="1090" y="646" class="lab" fill="#6a4fb0">等亮度红绿条纹：</text>
+  <text x="1090" y="662" class="lab" fill="#6a4fb0">几乎不变</text>
+  <text x="800" y="640" class="note">下降在扫视开始前已出现</text>
+  <text x="760" y="740" class="bb">另有两类机制并存：扫前、扫后清晰画面的视觉掩蔽；</text>
+  <text x="760" y="758" class="bb">视网膜自身对快速图像变化的抑制。上丘也有选择性抑制。</text>
+</svg>

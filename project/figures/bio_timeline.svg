@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #142c3a; }
+      .sub { font-size: 13px; fill: #435967; }
+      .lane { font-size: 13px; font-weight: 700; fill: #142c3a; }
+      .where { font-size: 11px; fill: #4d6270; }
+      .bb { font-size: 11.5px; fill: #ffffff; font-weight: 700; }
+      .bd { font-size: 11.5px; fill: #142c3a; }
+      .ax { font-size: 11px; fill: #4d6270; }
+      .lab { font-size: 12px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1280" height="820" fill="#fbfaf6"/>
+  <text x="40" y="44" class="title">一次扫视前后：各机制在什么时间起作用</text>
+  <text x="40" y="68" class="sub">上半为生物学时间（以扫视开始为 0，约十度扫视；时长为文献量级的示意，各条来自不同实验，不是同一次同步记录）。下半为本模型的帧时间轴（单独比例，按落稳对齐）。</text>
+
+  <!-- bio axis: x = 540 + 2.267*ms -->
+  <line x1="200" y1="620" x2="1220" y2="620" stroke="#9aa8b1"/>
+  <g class="ax">
+    <text x="190" y="638">−150</text><text x="304" y="638">−100</text><text x="420" y="638">−50</text><text x="536" y="638">0</text><text x="645" y="638">50</text><text x="760" y="638">100</text><text x="872" y="638">150</text><text x="986" y="638">200</text><text x="1100" y="638">250</text><text x="1190" y="638">300 ms</text>
+  </g>
+  <line x1="540" y1="90" x2="540" y2="620" stroke="#c24b29" stroke-dasharray="5 4"/>
+  <text x="483" y="104" class="lab" fill="#c24b29">扫视开始</text>
+  <line x1="631" y1="90" x2="631" y2="620" stroke="#087f79" stroke-dasharray="5 4"/>
+  <text x="640" y="104" class="lab" fill="#087f79">落稳</text>
+
+  <!-- lanes, each 58px -->
+  <g>
+    <text x="40" y="140" class="lane">扫视计划</text><text x="40" y="156" class="where">FEF / LIP / 上丘</text>
+    <rect x="200" y="124" width="340" height="30" rx="4" fill="#2d5d9b"/><text x="212" y="144" class="bb">选择目标，上丘运动地图形成扫视向量</text>
+  </g>
+  <g>
+    <text x="40" y="198" class="lane">伴随放电</text><text x="40" y="214" class="where">上丘 → MD → FEF</text>
+    <rect x="404" y="182" width="160" height="30" rx="4" fill="#b87a14"/><text x="412" y="202" class="bb">副本在扫前送达</text>
+    <text x="646" y="202" class="bd">内容：ΔE（计划转多少）</text>
+  </g>
+  <g>
+    <text x="40" y="256" class="lane">预测重映射</text><text x="40" y="272" class="where">LIP / FEF / 上丘</text>
+    <rect x="370" y="240" width="200" height="30" rx="4" fill="#d09a3a"/><text x="380" y="260" class="bb">部分细胞已对未来感受野响应</text>
+    <text x="646" y="260" class="bd">依赖伴随放电（MD 失活后减弱）</text>
+  </g>
+  <g>
+    <text x="40" y="314" class="lane">扫视执行</text><text x="40" y="330" class="where">脑干 → 眼外肌</text>
+    <path d="M200 318 H 540 C 570 318, 600 290, 631 290 H 1220" stroke="#087f79" stroke-width="3" fill="none"/>
+    <text x="660" y="312" class="bd">OPN 暂停、EBN 爆发；积分器保持新眼位</text>
+  </g>
+  <g>
+    <text x="40" y="372" class="lane">扫视抑制</text><text x="40" y="388" class="where">LGN / V1 / MT / 上丘（M 通路为主）</text>
+    <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#c24b29" stop-opacity="0"/><stop offset="0.5" stop-color="#c24b29" stop-opacity="0.85"/><stop offset="1" stop-color="#c24b29" stop-opacity="0"/></linearGradient></defs>
+    <rect x="427" y="356" width="270" height="30" rx="4" fill="url(#sg)"/><text x="500" y="376" class="bb">敏感度下降</text>
+    <text x="707" y="376" class="bd">扫前已开始，持续到落稳后不久</text>
+  </g>
+  <g>
+    <text x="40" y="430" class="lane">眼位本体感觉</text><text x="40" y="446" class="where">眼外肌 → 3a 区</text>
+    <path d="M200 440 H 767 C 790 440, 810 414, 836 414 H 1220" stroke="#5a4aa0" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+    <rect x="631" y="410" width="136" height="36" fill="#5a4aa0" opacity="0.10"/>
+    <text x="640" y="404" class="bd">落稳后仍报旧位置（约 60 ms 滞后）</text>
+  </g>
+  <g>
+    <text x="40" y="488" class="lane">增益场</text><text x="40" y="504" class="where">LIP / 顶叶 7a</text>
+    <rect x="631" y="472" width="340" height="30" rx="4" fill="#9aa8b1"/><text x="642" y="492" class="bb">扫后至少约 150 ms 不可靠</text>
+    <rect x="971" y="472" width="249" height="30" rx="4" fill="#5a4aa0"/><text x="982" y="492" class="bb">按新眼位稳定调制</text>
+  </g>
+  <g>
+    <text x="40" y="546" class="lane">运动判断</text><text x="40" y="562" class="where">额顶网络、MT/MST 等</text>
+    <rect x="631" y="530" width="589" height="30" rx="4" fill="#087f79"/><text x="642" y="550" class="bb">比对“预期位置 vs 实际位置”；稳定性先验强，小位移常被忽略（空白可唤醒比对）</text>
+  </g>
+  <text x="40" y="600" class="where">快信号（伴随放电、重映射）覆盖扫前和落稳初期；慢信号（本体感觉、增益场）在落稳后逐步接手。</text>
+
+  <!-- MODEL AXIS -->
+  <rect x="30" y="660" width="1220" height="146" rx="10" fill="#ffffff" stroke="#d8dee2"/>
+  <text x="44" y="686" class="lane">本模型的帧时间轴</text>
+  <text x="44" y="704" class="where">每帧约 16.7 ms，按落稳对齐</text>
+  <line x1="300" y1="740" x2="1220" y2="740" stroke="#9aa8b1"/>
+  <!-- t=-3 at 300, frame = 38px until t=8; break; t=24 at 1180 -->
+  <g class="ax">
+    <circle cx="338" cy="740" r="6" fill="#b87a14"/><text x="314" y="762">t = −2</text><text x="300" y="780" fill="#b87a14">指令副本可用</text>
+    <circle cx="376" cy="740" r="6" fill="#2d5d9b"/><text x="372" y="728">t = −1</text><text x="352" y="796" fill="#2d5d9b">扫前帧</text>
+    <rect x="376" y="734" width="228" height="12" fill="#c24b29" opacity="0.15"/><text x="440" y="728">相机平滑旋转（约 100 ms）</text>
+    <circle cx="604" cy="740" r="6" fill="#087f79"/><text x="590" y="762">t = 5</text><text x="580" y="780" fill="#087f79">落稳帧</text>
+    <circle cx="680" cy="740" r="7" fill="#142c3a"/><text x="666" y="762">t = 7</text><text x="650" y="780" fill="#142c3a">早期读出</text>
+    <text x="760" y="744">… …</text>
+    <circle cx="1180" cy="740" r="7" fill="#142c3a"/><text x="1162" y="762">t = 24</text><text x="1146" y="780" fill="#142c3a">晚期读出</text>
+  </g>
+  <text x="820" y="700" class="bd">眼位反馈按 0 / 3 / 6 / 10 帧延迟或全程缺失送达：</text>
+  <text x="820" y="718" class="bd">早期读出时，长延迟档还停在旧眼位——对应上方“本体感觉滞后”。</text>
+  <text x="44" y="736" class="where">两帧之间不读图：</text>
+  <text x="44" y="752" class="where">工程上近似扫视抑制</text>
+</svg>

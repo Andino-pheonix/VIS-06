@@ -1,0 +1,68 @@
+{
+  "_note": "Textbook and literature values cited in Section 1 of REPORT.md. These are teaching examples and literature-level magnitudes, not measurements from this project. Literature full texts were not re-verified for this file; see reference list.",
+  "years": {
+    "duhamel": 1992,
+    "zipser": 1988,
+    "burr": 1994,
+    "deubel": 1996,
+    "sommer_science": 2002,
+    "sommer_nature": 2006,
+    "wang": 2007,
+    "xu_prop": 2011,
+    "xu_gain": 2012,
+    "cavanagh": 2010,
+    "zirnsak": 2014,
+    "chen_hafed": 2017,
+    "idrees": 2020
+  },
+  "areas": {
+    "s1_3a": 3,
+    "ppc_7a": 7,
+    "v1_layer4": 4,
+    "lgn_m_first": 1,
+    "lgn_m_last": 2,
+    "lgn_p_first": 3,
+    "lgn_p_last": 6
+  },
+  "double_step": {
+    "t1_x": 10, "t1_y": 0,
+    "t2_x": 10, "t2_y": 10,
+    "s2_x": 0, "s2_y": 10,
+    "no_update_x": 20, "no_update_y": 10
+  },
+  "forward_model": {
+    "planned_deg": 10,
+    "actual_deg": 8,
+    "residual_deg": 2
+  },
+  "remap": {
+    "rf_deg": 5,
+    "saccade_deg": 10,
+    "ff_deg": 15
+  },
+  "gain_field": {
+    "example_rate_low_hz": 15,
+    "example_rate_mid_hz": 30,
+    "example_rate_high_hz": 45,
+    "head_target_deg": 15,
+    "pair1_r": 15, "pair1_e": 0,
+    "pair2_r": 5, "pair2_e": 10,
+    "pair3_r": -5, "pair3_e": 20,
+    "postsaccadic_unreliable_ms": 150
+  },
+  "proprioception": {
+    "typical_lag_ms": 60
+  },
+  "blanking": {
+    "blank_min_ms": 50,
+    "blank_max_ms": 300
+  },
+  "suppression": {
+    "example_speed_deg_s": 300,
+    "example_duration_ms": 10,
+    "example_shift_deg": 3
+  },
+  "counts": {
+    "extraocular_muscles": 6
+  }
+}

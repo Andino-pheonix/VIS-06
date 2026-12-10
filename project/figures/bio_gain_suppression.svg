@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #142c3a; }
+      .sub { font-size: 13px; fill: #435967; }
+      .ptitle { font-size: 16px; font-weight: 700; fill: #142c3a; }
+      .bt { font-size: 13px; font-weight: 700; fill: #142c3a; }
+      .bb { font-size: 11.5px; fill: #354b58; }
+      .lab { font-size: 11.5px; font-weight: 700; }
+      .ax { font-size: 11px; fill: #4d6270; }
+    </style>
+  </defs>
+  <rect width="1280" height="860" fill="#fbfaf6"/>
+  <text x="40" y="44" class="title">增益场与空白效应</text>
+  <text x="40" y="68" class="sub">上：眼位怎样改变响应强度，群体怎样算出头部坐标。下：空白为什么让位移更容易被察觉。示意图，非实测数据。</text>
+
+  <!-- PANEL A gain tuning -->
+  <rect x="30" y="90" width="610" height="420" rx="10" fill="#fff" stroke="#d8dee2"/>
+  <text x="50" y="118" class="ptitle">A · 增益场：位置不变，强弱随眼位变（顶叶 7a、LIP）</text>
+  <line x1="90" y1="400" x2="600" y2="400" stroke="#9aa8b1"/>
+  <line x1="90" y1="160" x2="90" y2="400" stroke="#9aa8b1"/>
+  <text x="300" y="424" class="ax">刺激的视网膜位置 R（相对注视点）</text>
+  <text x="40" y="160" class="ax">放电率</text>
+  <line x1="330" y1="160" x2="330" y2="400" stroke="#cfd6db" stroke-dasharray="3 3"/>
+  <text x="300" y="440" class="ax">感受野中心不移动</text>
+  <path d="M100 398 C 250 398, 280 340, 330 340 C 380 340, 410 398, 590 398" stroke="#9db5d6" stroke-width="2.4" fill="none"/>
+  <path d="M100 397 C 250 396, 280 280, 330 280 C 380 280, 410 396, 590 397" stroke="#5a85bd" stroke-width="2.4" fill="none"/>
+  <path d="M100 396 C 250 394, 280 220, 330 220 C 380 220, 410 394, 590 396" stroke="#2d5d9b" stroke-width="2.8" fill="none"/>
+  <text x="486" y="326" class="lab" fill="#9db5d6">眼位偏左：约 15 Hz</text>
+  <text x="443" y="269" class="lab" fill="#5a85bd">眼位居中：约 30 Hz</text>
+  <text x="391" y="213" class="lab" fill="#2d5d9b">眼位偏右：约 45 Hz</text>
+  <rect x="50" y="456" width="570" height="44" rx="6" fill="#f5f7f8"/>
+  <text x="64" y="476" class="bb">近似可分解为 r(R, E) = f(R) · g(E)：f 管“在视网膜哪里”，g 管“眼睛朝哪”。</text>
+  <text x="64" y="493" class="bb">候选乘性机制：树突非线性、突触调制、分流抑制、兴奋抑制平衡、循环网络。</text>
+
+  <!-- PANEL B population -->
+  <rect x="660" y="90" width="590" height="420" rx="10" fill="#fff" stroke="#d8dee2"/>
+  <text x="680" y="118" class="ptitle">B · 群体解码：H = R + E</text>
+  <!-- axes: E on x 0..20 (700..1000), R on y -5..15 -->
+  <line x1="720" y1="400" x2="1040" y2="400" stroke="#9aa8b1"/>
+  <line x1="720" y1="160" x2="720" y2="400" stroke="#9aa8b1"/>
+  <text x="1051" y="421" class="ax">眼位 E</text>
+  <text x="676" y="145" class="ax">视网膜</text><text x="676" y="160" class="ax">位置 R</text>
+  <text x="716" y="420" class="ax">0</text><text x="864" y="420" class="ax">10°</text><text x="1014" y="420" class="ax">20°</text>
+  <text x="690" y="184" class="ax">15°</text><text x="694" y="284" class="ax">5°</text><text x="690" y="384" class="ax">−5°</text>
+  <line x1="720" y1="180" x2="1020" y2="380" stroke="#5a4aa0" stroke-width="2.4"/>
+  <circle cx="720" cy="180" r="7" fill="#5a4aa0"/><circle cx="870" cy="280" r="7" fill="#5a4aa0"/><circle cx="1020" cy="380" r="7" fill="#5a4aa0"/>
+  <text x="732" y="176" class="lab" fill="#5a4aa0">(R, E) = (15, 0)</text>
+  <text x="882" y="276" class="lab" fill="#5a4aa0">(5, 10)</text>
+  <text x="1030" y="376" class="lab" fill="#5a4aa0">(−5, 20)</text>
+  <text x="900" y="214" class="lab" fill="#5a4aa0">同一条线：头部坐标 H 都是 15°</text>
+  <rect x="680" y="440" width="550" height="60" rx="6" fill="#f5f7f8"/>
+  <text x="694" y="460" class="bb">单个细胞有歧义；不同 R、E 偏好的群体构成基函数表征，下游可读出 H。</text>
+  <text x="694" y="478" class="bb">训练网络做这种坐标变换，隐藏单元会自发出现类似增益场的响应。</text>
+  <text x="694" y="495" class="bb">注意：扫后至少约 150 ms 内 LIP 增益场不可靠，所以它解释不了快速空间更新。</text>
+
+  <!-- PANEL C blanking -->
+  <rect x="30" y="530" width="1220" height="310" rx="10" fill="#fff" stroke="#d8dee2"/>
+  <text x="50" y="558" class="ptitle">C · 位移抑制与空白效应（人类行为实验）</text>
+  <text x="50" y="584" class="bb">受试者向目标扫视，扫视途中把目标挪一点；落稳后问“目标往哪边挪了”。</text>
+  <g transform="translate(-630 0)">
+  <!-- row1 continuous -->
+  <text x="680" y="626" class="bt">连续呈现</text>
+  <line x1="770" y1="660" x2="1220" y2="660" stroke="#cfd6db"/>
+  <rect x="900" y="640" width="60" height="40" fill="#c24b29" opacity="0.10"/><text x="906" y="696" class="ax">扫视中</text>
+  <rect x="770" y="652" width="130" height="16" fill="#2d5d9b"/>
+  <rect x="900" y="652" width="320" height="16" fill="#2d5d9b" opacity="0.55"/>
+  <text x="980" y="646" class="ax">目标在扫视中被移动后一直在</text>
+  <text x="1080" y="700" class="lab" fill="#c24b29">位移难以察觉</text>
+  <!-- row2 blank -->
+  <text x="680" y="746" class="bt">扫后空白</text>
+  <line x1="770" y1="780" x2="1220" y2="780" stroke="#cfd6db"/>
+  <rect x="900" y="760" width="60" height="40" fill="#c24b29" opacity="0.10"/>
+  <rect x="770" y="772" width="130" height="16" fill="#2d5d9b"/>
+  <rect x="960" y="772" width="110" height="16" fill="none" stroke="#9aa8b1" stroke-dasharray="4 3"/>
+  <text x="972" y="766" class="ax">空白 50–300 ms</text>
+  <rect x="1070" y="772" width="150" height="16" fill="#2d5d9b" opacity="0.55"/>
+  <text x="1080" y="820" class="lab" fill="#087f79">位移辨别显著改善</text>
+  </g>
+  <g transform="translate(-55 -234)">
+  <rect x="680" y="846" width="550" height="120" rx="8" fill="#f5f7f8"/>
+  <text x="694" y="868" class="bt">一种解释：稳定性先验</text>
+  <text x="694" y="888" class="bb">令补偿后残差 z = ΔR + ΔÊ。视觉系统默认“世界没动”，H0（静止）先验很强，</text>
+  <text x="694" y="906" class="bb">小残差都被归给自己的眼动。空白打断物体连续性，系统改为认真比对预期位置。</text>
+  <text x="694" y="926" class="bb">d′ 衡量辨别力，c 衡量偏好：先验强相当于 c 偏向“静止”，不等于丢失了信息。</text>
+  <text x="694" y="946" class="bb">注意：目前只有行为证据，完整因果神经通路尚未确定，也不能说改善只来自伴随放电。</text>
+  </g>
+</svg>

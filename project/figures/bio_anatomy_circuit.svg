@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #142c3a; }
+      .sub { font-size: 13px; fill: #435967; }
+      .ptitle { font-size: 16px; font-weight: 700; fill: #142c3a; }
+      .rg { font-size: 13px; font-weight: 700; fill: #142c3a; }
+      .cell { font-size: 11px; fill: #354b58; }
+      .lab { font-size: 11.5px; font-weight: 700; }
+      .note { font-size: 11px; fill: #4d6270; }
+      .ax { font-size: 11px; fill: #4d6270; }
+      .bb { font-size: 11.5px; fill: #354b58; }
+      .bt { font-size: 13px; font-weight: 700; fill: #142c3a; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#2d5d9b"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#c07a10"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#6a4fb0"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#0f8a7e"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#087f79"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#c24b29"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.2 L9.5 5 L0 8.8z" fill="#142c3a"/></marker>
+    <radialGradient id="cortex" cx="0.45" cy="0.4" r="0.7"><stop offset="0" stop-color="#fbe9e4"/><stop offset="1" stop-color="#f1d3ca"/></radialGradient>
+  </defs>
+  <rect width="1280" height="800" fill="#fbfaf6"/>
+  <text x="40" y="44" class="title">四条通路在猴脑里的位置：命令下行、副本上行、眼位与图像回传</text>
+  <text x="40" y="68" class="sub">左：猴脑左侧视示意（前方朝左）。实色圆点在大脑表面；虚线圈是深部结构在侧面的投影位置。位置为示意，非精确解剖。右：双步扫视实验的几何逻辑。</text>
+
+  <!-- ============ LEFT: BRAIN ============ -->
+  <rect x="20" y="86" width="790" height="700" rx="10" fill="#fff" stroke="#d8dee2"/>
+
+  <!-- cerebellum -->
+  <path d="M560 500 C 600 478, 680 480, 712 512 C 735 540, 715 585, 660 592 C 610 598, 565 578, 552 548 C 545 528, 548 510, 560 500 Z" fill="#efe3d6" stroke="#b9a48e" stroke-width="1.5"/>
+  <g stroke="#cdb9a2" stroke-width="1" fill="none">
+    <path d="M570 520 C 610 506, 670 508, 705 528"/><path d="M566 540 C 610 528, 675 530, 710 550"/><path d="M572 562 C 612 552, 670 556, 700 572"/>
+  </g>
+  <text x="640" y="612" class="note">小脑</text>
+  <!-- brainstem -->
+  <path d="M440 470 C 455 520, 470 580, 470 660 L 520 660 C 522 590, 520 530, 515 470 Z" fill="#efe3d6" stroke="#b9a48e" stroke-width="1.5"/>
+  <text x="528" y="652" class="note">脑干</text>
+  <!-- cerebrum -->
+  <path d="M120 400 C 100 320, 150 220, 260 175 C 370 130, 520 128, 630 175 C 720 215, 765 300, 750 380 C 742 425, 720 460, 690 478 C 640 505, 580 500, 540 488 C 500 476, 470 482, 440 500 C 400 522, 340 530, 290 512 C 250 498, 225 470, 205 450 C 175 445, 135 432, 120 400 Z" fill="url(#cortex)" stroke="#b07a6b" stroke-width="2"/>
+  <!-- sulci -->
+  <g stroke="#c99a8c" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M268 210 C 245 250, 250 300, 285 330 M 262 300 L 300 280"/>   <!-- arcuate -->
+    <path d="M395 165 C 385 220, 365 290, 330 360"/>                         <!-- central -->
+    <path d="M470 190 C 500 230, 560 255, 640 260"/>                         <!-- intraparietal -->
+    <path d="M225 440 C 290 420, 360 395, 450 355"/>                         <!-- lateral fissure -->
+    <path d="M330 455 C 420 430, 510 395, 590 345"/>                         <!-- superior temporal -->
+    <path d="M675 230 C 665 290, 662 350, 680 420"/>                         <!-- lunate -->
+  </g>
+  <g class="note" fill="#a8786a">
+    <text x="150" y="250">额叶</text><text x="430" y="160">中央沟</text><text x="560" y="210">顶叶</text><text x="700" y="250">枕叶</text><text x="300" y="490">颞叶</text>
+  </g>
+
+  <!-- eye -->
+  <ellipse cx="78" cy="470" rx="34" ry="30" fill="#ffffff" stroke="#6b7c87" stroke-width="2"/>
+  <circle cx="60" cy="470" r="11" fill="#2d5d9b"/><circle cx="57" cy="470" r="5" fill="#142c3a"/>
+  <path d="M100 448 C 120 440, 140 444, 150 452" stroke="#c24b29" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M100 492 C 120 500, 140 496, 150 488" stroke="#c24b29" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="34" y="522" class="rg">眼球</text>
+  <text x="22" y="540" class="cell">眼外肌（红）六块</text>
+
+  <!-- ===== regions ===== -->
+  <!-- FEF -->
+  <circle cx="262" cy="270" r="15" fill="#2d5d9b" opacity="0.9"/>
+  <text x="53" y="177" class="rg">额叶眼区 FEF</text>
+  <text x="53" y="193" class="cell">视觉型 / 视觉运动型 / 运动型细胞</text>
+  <path d="M168 199 L250 259" stroke="#2d5d9b" stroke-width="1" stroke-dasharray="2 2"/>
+  <!-- 3a -->
+  <circle cx="370" cy="250" r="11" fill="#6a4fb0"/>
+  <text x="300" y="120" class="rg" fill="#6a4fb0">体感皮层 3a 区</text>
+  <text x="300" y="136" class="cell">眼位本体感觉，方向选择性</text>
+  <path d="M352 140 L 368 238" stroke="#6a4fb0" stroke-width="1" stroke-dasharray="2 2"/>
+  <!-- LIP -->
+  <circle cx="540" cy="238" r="14" fill="#2d5d9b" opacity="0.9"/>
+  <text x="520" y="120" class="rg">顶内沟外侧区 LIP</text>
+  <text x="520" y="136" class="cell">空间优先级；预测重映射；增益场</text>
+  <path d="M560 140 L 545 222" stroke="#2d5d9b" stroke-width="1" stroke-dasharray="2 2"/>
+  <!-- 7a -->
+  <circle cx="610" cy="300" r="10" fill="#5a85bd"/>
+  <text x="625" y="296" class="lab" fill="#5a85bd">7a</text>
+  <!-- MT -->
+  <circle cx="600" cy="378" r="10" fill="#0f8a7e"/>
+  <text x="592" y="345" class="lab" fill="#0f8a7e">MT/MST</text>
+  <!-- V1 -->
+  <circle cx="725" cy="350" r="13" fill="#0f8a7e"/>
+  <text x="742" y="346" class="lab" fill="#0f8a7e">V1</text>
+  <!-- deep: thalamus MD -->
+  <circle cx="420" cy="392" r="16" fill="#fff4dc" stroke="#c07a10" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="425" y="350" class="lab" fill="#c07a10">丘脑 MD</text>
+  <!-- deep: LGN -->
+  <circle cx="470" cy="420" r="11" fill="#e3f4f1" stroke="#0f8a7e" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="482" y="414" class="lab" fill="#0f8a7e">LGN</text>
+  <!-- deep: SC -->
+  <circle cx="500" cy="458" r="14" fill="#e6eef9" stroke="#2d5d9b" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="520" y="462" class="lab" fill="#2d5d9b">上丘 SC</text>
+  <!-- brainstem generator -->
+  <rect x="452" y="530" width="56" height="70" rx="10" fill="#e6eef9" stroke="#2d5d9b" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="440" y="618" class="lab" fill="#2d5d9b">PPRF / riMLF</text>
+  <text x="380" y="634" class="cell">爆发神经元、运动核 III / IV / VI</text>
+
+  <!-- ===== pathways ===== -->
+  <!-- motor (blue) -->
+  <path d="M259 285 C 277 374, 385 435, 486 452" stroke="#2d5d9b" stroke-width="3" fill="none" marker-end="url(#ab)"/>
+  <path d="M540 254 C 548 330, 530 410, 506 442" stroke="#2d5d9b" stroke-width="3" fill="none" marker-end="url(#ab)"/>
+  <path d="M498 474 L 486 526" stroke="#2d5d9b" stroke-width="3" fill="none" marker-end="url(#ab)"/>
+  <path d="M452 590 C 330 610, 200 560, 150 495" stroke="#2d5d9b" stroke-width="3" fill="none" marker-end="url(#ab)"/>
+  <!-- CD (orange) -->
+  <path d="M486 451 C 463 444, 445 427, 432 406" stroke="#c07a10" stroke-width="3.2" fill="none" marker-end="url(#aa)"/>
+  <path d="M405 384 C 340 360, 290 320, 270 290" stroke="#c07a10" stroke-width="3.2" fill="none" marker-end="url(#aa)"/>
+  <!-- proprio (purple dashed) -->
+  <path d="M148 505 C 260 600, 420 620, 452 575" stroke="#6a4fb0" stroke-width="2.4" stroke-dasharray="7 4" fill="none" marker-end="url(#ap)"/>
+  <path d="M470 528 C 440 480, 410 430, 400 405" stroke="#6a4fb0" stroke-width="2.4" stroke-dasharray="7 4" fill="none" marker-end="url(#ap)"/>
+  <path d="M410 376 C 400 330, 385 290, 374 264" stroke="#6a4fb0" stroke-width="2.4" stroke-dasharray="7 4" fill="none" marker-end="url(#ap)"/>
+  <!-- visual (teal) -->
+  <path d="M46 470 C 150 520, 330 470, 458 424" stroke="#0f8a7e" stroke-width="2.6" fill="none" marker-end="url(#at)"/>
+  <path d="M482 418 C 580 420, 680 390, 712 360" stroke="#0f8a7e" stroke-width="2.6" fill="none" marker-end="url(#at)"/>
+  <path d="M712 352 C 680 360, 640 370, 612 376" stroke="#0f8a7e" stroke-width="2.6" fill="none" marker-end="url(#at)"/>
+
+  <!-- step numbers -->
+  <g class="lab">
+    <circle cx="300" cy="365" r="10" fill="#2d5d9b"/><text x="296" y="369" fill="#fff">1</text>
+    <circle cx="348" cy="353" r="10" fill="#c07a10"/><text x="344" y="357" fill="#fff">2</text>
+    <circle cx="290" cy="600" r="10" fill="#6a4fb0"/><text x="286" y="604" fill="#fff">3</text>
+    <circle cx="300" cy="470" r="10" fill="#0f8a7e"/><text x="296" y="474" fill="#fff">4</text>
+  </g>
+
+  <!-- legend -->
+  <rect x="36" y="660" width="760" height="114" rx="8" fill="#f5f7f8"/>
+  <g>
+    <line x1="50" y1="682" x2="86" y2="682" stroke="#2d5d9b" stroke-width="3"/>
+    <text x="94" y="686" class="bb"><tspan font-weight="700">① 命令下行</tspan>：FEF、LIP → 上丘运动地图 → 脑干（全停细胞暂停、爆发细胞放电、积分器保持）→ III/IV/VI → 眼外肌</text>
+    <line x1="50" y1="708" x2="86" y2="708" stroke="#c07a10" stroke-width="3"/>
+    <text x="94" y="712" class="bb"><tspan font-weight="700">② 副本上行（伴随放电）</tspan>：上丘 → 丘脑 MD 外侧部中继细胞 → FEF，扫视开始前送到“要转多少”</text>
+    <line x1="50" y1="734" x2="86" y2="734" stroke="#6a4fb0" stroke-width="2.4" stroke-dasharray="7 4"/>
+    <text x="94" y="738" class="bb"><tspan font-weight="700">③ 眼位本体感觉</tspan>：眼外肌 → 三叉神经相关传入 → 脑干、丘脑中继 → 3a 区，报告“眼睛在哪”，较慢</text>
+    <line x1="50" y1="760" x2="86" y2="760" stroke="#0f8a7e" stroke-width="2.6"/>
+    <text x="94" y="764" class="bb"><tspan font-weight="700">④ 图像上行</tspan>：视网膜 → LGN → V1 → MT/MST；转眼瞬间大细胞通路被压低（扫视抑制）</text>
+  </g>
+
+  <!-- ============ RIGHT: DOUBLE STEP ============ -->
+  <rect x="830" y="86" width="430" height="700" rx="10" fill="#fff" stroke="#d8dee2"/>
+  <text x="848" y="114" class="ptitle">双步扫视：第二跳必须减去第一跳</text>
+  <text x="848" y="138" class="bb">两个目标短暂闪现后熄灭，猴按顺序看过去。</text>
+  <text x="848" y="156" class="bb">第二跳时 T2 已看不到，只能靠“第一跳跳了多少”更新。</text>
+  <!-- grid origin (880,470), 16px/deg -->
+  <g stroke="#eef1f3">
+    <line x1="880" y1="270" x2="880" y2="470"/><line x1="960" y1="270" x2="960" y2="470"/><line x1="1040" y1="270" x2="1040" y2="470"/><line x1="1120" y1="270" x2="1120" y2="470"/><line x1="1200" y1="270" x2="1200" y2="470"/>
+    <line x1="880" y1="470" x2="1220" y2="470"/><line x1="880" y1="390" x2="1220" y2="390"/><line x1="880" y1="310" x2="1220" y2="310"/>
+  </g>
+  <text x="874" y="490" class="ax">0</text><text x="1030" y="490" class="ax">10°</text><text x="1190" y="490" class="ax">20°</text><text x="850" y="314" class="ax">10°</text>
+  <circle cx="880" cy="470" r="7" fill="#142c3a"/><text x="846" y="456" class="note">注视点</text>
+  <circle cx="1040" cy="470" r="9" fill="none" stroke="#2d5d9b" stroke-width="2.5"/><text x="1052" y="458" class="lab" fill="#2d5d9b">T1 (10, 0)</text>
+  <circle cx="1040" cy="310" r="9" fill="none" stroke="#2d5d9b" stroke-width="2.5"/><text x="968" y="296" class="lab" fill="#2d5d9b">T2 (10, 10)</text>
+  <path d="M888 470 L1028 470" stroke="#142c3a" stroke-width="2.6" marker-end="url(#ak)"/>
+  <text x="900" y="462" class="lab" fill="#142c3a">S1 = (10, 0)</text>
+  <path d="M1040 460 L1040 322" stroke="#087f79" stroke-width="3" marker-end="url(#ag)"/>
+  <text x="923" y="400" class="lab" fill="#087f79">正确：S2 = (0, 10)</text>
+  <path d="M1048 462 L1192 318" stroke="#c24b29" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+  <circle cx="1200" cy="310" r="8" fill="#c24b29"/>
+  <text x="1110" y="284" class="lab" fill="#c24b29">不更新 → (20, 10)</text>
+  <circle cx="1092" cy="322" r="8" fill="#c07a10"/>
+  <path d="M1046 460 L1088 332" stroke="#c07a10" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="1063" y="243" class="lab" fill="#c07a10">MD 失活：偏向</text>
+  <text x="1063" y="259" class="lab" fill="#c07a10">“不更新”一侧</text>
+
+  <rect x="848" y="520" width="394" height="250" rx="8" fill="#f5f7f8"/>
+  <text x="862" y="544" class="bt">证据链</text>
+  <text x="862" y="568" class="bb">① 鉴定：刺激上丘，MD 细胞被顺向激活；</text>
+  <text x="862" y="586" class="bb">　 刺激 FEF，信号逆向传回；加碰撞检验，</text>
+  <text x="862" y="604" class="bb">　 确认细胞正好架在 上丘 → FEF 的路上。</text>
+  <text x="862" y="630" class="bb">② 干预：MD 注射 muscimol 可逆失活，</text>
+  <text x="862" y="648" class="bb">　 单步扫视基本正常；双步第二跳出现</text>
+  <text x="862" y="666" class="bb">　 系统性偏差（部分损害）。</text>
+  <text x="862" y="692" class="bb">③ 后续：MD 失活还减弱 FEF 细胞对</text>
+  <text x="862" y="710" class="bb">　 “未来感受野”的响应，与重映射相连。</text>
+  <text x="862" y="742" class="note">图中落点为几何示意，非实测数据。</text>
+</svg>

@@ -1,4 +1,4 @@
-"""Replay the frozen VIS-06 primary test and draw its forest plot on CPU."""
+"""Replay the frozen primary test and draw its forest plot on CPU."""
 import argparse
 import json
 import math

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700">
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif; }
+      .title { font-size: 23px; font-weight: 700; fill: #142c3a; }
+      .sub { font-size: 12.5px; fill: #435967; }
+      .ptitle { font-size: 15.5px; font-weight: 700; fill: #142c3a; }
+      .bl { font-size: 12px; fill: #142c3a; }
+      .bv { font-size: 12px; font-weight: 700; fill: #142c3a; }
+      .ax { font-size: 11px; fill: #4d6270; }
+      .cell { font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .hdr { font-size: 11.5px; font-weight: 700; fill: #142c3a; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1280" height="700" fill="#fbfaf6"/>
+  <text x="40" y="42" class="title">前代低分辨率模型的归因分析（探索性）</text>
+  <text x="40" y="64" class="sub">同一批 32 个新房间、768 条试次，眼位反馈缺失、落稳后第 3 帧读出。数值来自 64×48 前代模型，不是本报告的高清模型。</text>
+
+  <!-- PANEL A ladder; x scale AUC 0.4 -> 1.0 mapped 330..620 -->
+  <rect x="30" y="84" width="610" height="596" rx="10" fill="#fff" stroke="#d8dee2"/>
+  <text x="50" y="112" class="ptitle">A · 功劳阶梯（AUC，0.5 为瞎猜）</text>
+  <line x1="330" y1="130" x2="330" y2="470" stroke="#9aa8b1"/>
+  <line x1="378" y1="130" x2="378" y2="470" stroke="#cfd6db" stroke-dasharray="3 3"/>
+  <g class="ax"><text x="320" y="488">0.4</text><text x="368" y="488">0.5</text><text x="465" y="488">0.7</text><text x="562" y="488">0.9</text><text x="604" y="488">1.0</text></g>
+  <!-- width = (auc-0.4)/0.6*290 -->
+  <text x="44" y="156" class="bl">① 直接帧差</text><rect x="330" y="142" width="44" height="22" fill="#9aa8b1"/><text x="380" y="158" class="bv">0.491</text>
+  <text x="44" y="206" class="bl">② 带噪指令几何对齐</text><rect x="330" y="192" width="192" height="22" fill="#b87a14"/><text x="528" y="208" class="bv">0.798</text>
+  <text x="44" y="256" class="bl">③ 网络（带噪指令）</text><rect x="330" y="242" width="271" height="22" fill="#2d5d9b"/><text x="540" y="235" class="bv">0.961</text>
+  <text x="44" y="306" class="bl">④ 画面估计转角几何对齐</text><rect x="330" y="292" width="289" height="22" fill="#087f79"/><text x="540" y="285" class="bv">0.997</text>
+  <text x="44" y="356" class="bl">⑤ 真值转角几何（上限参照）</text><rect x="330" y="342" width="289" height="22" fill="#cfd6db" stroke="#9aa8b1"/><text x="540" y="335" class="bv">0.998</text>
+  <text x="44" y="406" class="bl">⑥ 网络（画面估计转角）</text><rect x="330" y="392" width="290" height="22" fill="#5a4aa0"/><text x="530" y="385" class="bv">≈ 1.000</text>
+  <rect x="44" y="506" width="580" height="160" rx="8" fill="#f5f7f8"/>
+  <text x="58" y="528" class="bl">① → ②：转角加几何对齐，从瞎猜到可用。</text>
+  <text x="58" y="550" class="bl">② → ③：网络在同一条带噪指令之上又学到东西（区间不含零）。</text>
+  <text x="58" y="572" class="bl">③ 低于 ④：网络没有学会从背景里自己估转角。</text>
+  <text x="58" y="594" class="bl">⑥：把更准的转角交给同一个冻结网络，不重训就接近满分，</text>
+  <text x="58" y="612" class="bl">　 误报从约 44–84 降到 0–1（每 384 条静止试次）。</text>
+  <text x="58" y="640" class="ax">画面估计：只用前后两帧的上下背景带做转角网格搜索，不读标签、指令或眼位。</text>
+  <text x="58" y="656" class="ax">中位误差约 0.23°，比 0.5° 档的指令噪声还小。</text>
+
+  <!-- PANEL B heatmap -->
+  <rect x="660" y="84" width="590" height="596" rx="10" fill="#fff" stroke="#d8dee2"/>
+  <text x="680" y="112" class="ptitle">B · 压力测试（AUC）：谁在哪种场景失效</text>
+  <g>
+    <text x="890" y="146" class="hdr">网络</text><text x="890" y="160" class="hdr">带噪指令</text>
+    <text x="980" y="146" class="hdr">画面估计</text><text x="980" y="160" class="hdr">几何</text>
+    <text x="1070" y="146" class="hdr">网络</text><text x="1070" y="160" class="hdr">画面转角</text>
+    <text x="1160" y="146" class="hdr">混合方案</text><text x="1160" y="160" class="hdr">指令定中心</text>
+  </g>
+  <!-- rows y 176.. step 54 ; color: >=0.95 green, 0.85-0.95 light, 0.7-0.85 amber, <0.7 red -->
+  <g>
+    <text x="680" y="202" class="bl">无扰动</text>
+    <rect x="850" y="178" width="80" height="36" fill="#cfe8e4"/><text x="890" y="202" class="cell" fill="#142c3a">0.972</text>
+    <rect x="940" y="178" width="80" height="36" fill="#9fd3ca"/><text x="980" y="202" class="cell" fill="#142c3a">0.997</text>
+    <rect x="1030" y="178" width="80" height="36" fill="#9fd3ca"/><text x="1070" y="202" class="cell" fill="#142c3a">1.000</text>
+    <rect x="1120" y="178" width="80" height="36" fill="#9fd3ca"/><text x="1160" y="202" class="cell" fill="#142c3a">1.000</text>
+  </g>
+  <g>
+    <text x="680" y="256" class="bl">大转角（超出搜索范围）</text>
+    <rect x="850" y="232" width="80" height="36" fill="#cfe8e4"/><text x="890" y="256" class="cell" fill="#142c3a">0.962</text>
+    <rect x="940" y="232" width="80" height="36" fill="#f2c1b3"/><text x="980" y="256" class="cell" fill="#142c3a">0.552</text>
+    <rect x="1030" y="232" width="80" height="36" fill="#f2c1b3"/><text x="1070" y="256" class="cell" fill="#142c3a">0.659</text>
+    <rect x="1120" y="232" width="80" height="36" fill="#9fd3ca"/><text x="1160" y="256" class="cell" fill="#142c3a">1.000</text>
+  </g>
+  <g>
+    <text x="680" y="310" class="bl">纯平墙（无纹理）</text>
+    <rect x="850" y="286" width="80" height="36" fill="#cfe8e4"/><text x="890" y="310" class="cell" fill="#142c3a">0.972</text>
+    <rect x="940" y="286" width="80" height="36" fill="#e8eef0"/><text x="980" y="310" class="cell" fill="#142c3a">0.916</text>
+    <rect x="1030" y="286" width="80" height="36" fill="#e8eef0"/><text x="1070" y="310" class="cell" fill="#142c3a">0.945</text>
+    <rect x="1120" y="286" width="80" height="36" fill="#cfe8e4"/><text x="1160" y="310" class="cell" fill="#142c3a">0.983</text>
+  </g>
+  <g>
+    <text x="680" y="358" class="bl">背景带有独立运动物体</text><text x="680" y="374" class="ax">（只测转角被带偏）</text>
+    <rect x="850" y="340" width="80" height="36" fill="#cfe8e4"/><text x="890" y="364" class="cell" fill="#142c3a">0.972</text>
+    <rect x="940" y="340" width="80" height="36" fill="#f2c1b3"/><text x="980" y="364" class="cell" fill="#142c3a">0.518</text>
+    <rect x="1030" y="340" width="80" height="36" fill="#f2c1b3"/><text x="1070" y="364" class="cell" fill="#142c3a">0.545</text>
+    <rect x="1120" y="340" width="80" height="36" fill="#cfe8e4"/><text x="1160" y="364" class="cell" fill="#142c3a">0.972</text>
+  </g>
+  <g>
+    <text x="680" y="418" class="bl">相机小平移</text>
+    <rect x="850" y="394" width="80" height="36" fill="#f6dfb2"/><text x="890" y="418" class="cell" fill="#142c3a">0.787</text>
+    <rect x="940" y="394" width="80" height="36" fill="#e8eef0"/><text x="980" y="418" class="cell" fill="#142c3a">0.914</text>
+    <rect x="1030" y="394" width="80" height="36" fill="#cfe8e4"/><text x="1070" y="418" class="cell" fill="#142c3a">0.963</text>
+    <rect x="1120" y="394" width="80" height="36" fill="#e8eef0"/><text x="1160" y="418" class="cell" fill="#142c3a">0.891</text>
+  </g>
+  <g>
+    <text x="680" y="472" class="bl">相机大平移</text>
+    <rect x="850" y="448" width="80" height="36" fill="#f2c1b3"/><text x="890" y="472" class="cell" fill="#142c3a">0.550</text>
+    <rect x="940" y="448" width="80" height="36" fill="#f2c1b3"/><text x="980" y="472" class="cell" fill="#142c3a">0.664</text>
+    <rect x="1030" y="448" width="80" height="36" fill="#f6dfb2"/><text x="1070" y="472" class="cell" fill="#142c3a">0.758</text>
+    <rect x="1120" y="448" width="80" height="36" fill="#f2c1b3"/><text x="1160" y="472" class="cell" fill="#142c3a">0.569</text>
+  </g>
+  <rect x="680" y="506" width="550" height="160" rx="8" fill="#f5f7f8"/>
+  <text x="694" y="528" class="bl">指令（像伴随放电）不怕大转角、平墙、背景运动；画面估计在常规场景更准。</text>
+  <text x="694" y="550" class="bl">混合方案：用指令定搜索中心（±5°），在附近用画面微调；</text>
+  <text x="694" y="568" class="bl">画面匹配不尖锐或残差过大时退回指令。</text>
+  <text x="694" y="594" class="ax">注意：混合方案的兜底规则参考了同批评测结果后调整，分数偏乐观；</text>
+  <text x="694" y="610" class="ax">固定阈值下纯平墙、背景运动、小平移的误报仍偏高。大平移下所有纯旋转方法都失效。</text>
+  <text x="694" y="626" class="ax">“背景带运动”一行打分时用干净图，只检验背景运动对转角估计的影响。</text>
+  <text x="694" y="652" class="ax">色块：深绿 ≥ 0.99，浅绿 0.95–0.99，灰 0.85–0.95，黄 0.70–0.85，红 &lt; 0.70。</text>
+</svg>
